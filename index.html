@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f3a" />
   <title>Ai Raj Hub ✨ | Digital Real Estate & Media</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ai Raj Hub ✨ | Verified Properties & Digital Media" />
+  <meta property="og:description" content="100% పక్కా లీగల్ వెరిఫికేషన్, లింక్ డాక్యుమెంట్లు, EC, MOU & డైరెక్ట్ సైట్ విజిట్ — Ai Raj Hub" />
+  <meta property="og:image" content="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261123-WA0021.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,18 +22,19 @@
       font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
+      scroll-behavior: smooth;
     }
     .brand-header {
       background: linear-gradient(135deg, #0b1f3a 0%, #163a6d 100%);
     }
-    @keyframes tickerMove {
+    @keyframes tickerRun {
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
     }
     .animate-ticker {
       display: inline-block;
       white-space: nowrap;
-      animation: tickerMove 18s linear infinite;
+      animation: tickerRun 20s linear infinite;
     }
     .animate-ticker:hover {
       animation-play-state: paused;
@@ -36,232 +43,358 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 1. TOP SCROLLING BAR -->
+  <!-- 1. TOP LEGAL SCROLLING BAR -->
   <div id="topScrollingBar" class="bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm py-2 overflow-hidden border-b border-amber-500">
     <div id="scrollingTextContent" class="animate-ticker">
-      ✨ Ai Raj Hub — వరంగల్ & చుట్టుపక్కల వెరిఫైడ్ ప్లాట్లు, ఇళ్లు, వెంచర్లు • పాత సరోజ్ టాకీస్ వెనకాల 100 గజాల ప్లాట్ • డైరెక్ట్ సైట్ విజిట్ & పక్కా డాక్యుమెంటేషన్ ✨
+      ✨ Ai Raj Hub — 100% పక్కా లీగల్ వెరిఫికేషన్, లింక్ డాక్యుమెంట్లు, EC, MOU & పారదర్శక లావాదేవీలతో ప్రతి ప్రాపర్టీని అన్ని విధాలుగా తనిఖీ చేసిన తర్వాతే అందిస్తున్న నమ్మకమైన డిజిటల్ రియల్ ఎస్టేట్ వేదిక! ✨
     </div>
   </div>
 
-  <!-- HEADER (NO ADMIN BUTTON FOR USERS) -->
+  <!-- 2. HEADER (5 TAPS ON LOGO OPENS ADMIN • INSTALL BUTTON ON TOP) -->
   <header class="brand-header text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-sm shadow overflow-hidden shrink-0">
-          <img id="hdrLogoImg" src="" alt="Logo" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-          <span>ARH</span>
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Logo (5 Taps Trigger for Admin) -->
+      <div onclick="handleLogoSecretTap()" class="flex items-center gap-2.5 cursor-pointer select-none">
+        <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-sm shadow overflow-hidden shrink-0 border-2 border-amber-300">
+          <img id="hdrLogoImg" src="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261123-WA0021.jpg" alt="Ai Raj Hub Logo"
+               class="w-full h-full object-cover"
+               onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="w-full h-full hidden items-center justify-center font-extrabold text-xs">ARH</span>
         </div>
         <div>
           <h1 id="hdrBrandTitle" class="text-base sm:text-lg font-extrabold text-amber-300 leading-tight">Ai Raj Hub</h1>
-          <p id="hdrBrandSub" class="text-[11px] text-slate-200">Digital Real Estate & Media • Warangal</p>
+          <p id="hdrBrandSub" class="text-[11px] text-slate-200">Digital Real Estate & Media</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleLang()" id="langSwitchBtn" class="bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-extrabold px-3 py-1.5 rounded-lg border border-amber-300/30">
+      <!-- Top Actions: Install, Language, Call, WhatsApp -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="triggerAppInstall()" id="installAppBtn" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-lg shadow flex items-center gap-1">
+          <i class="fa-solid fa-download"></i> <span>Install</span>
+        </button>
+        <button onclick="toggleLang()" id="langSwitchBtn" class="bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-extrabold px-2.5 py-1.5 rounded-lg border border-amber-300/30">
           EN
         </button>
-        <a id="topCallBtn" href="tel:+919700924018" class="bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
-          <i class="fa-solid fa-phone"></i> <span class="hidden sm:inline" data-i18n="call">Call</span>
+        <a id="topCallBtn" href="tel:+919700924018" class="bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold p-2 rounded-lg" title="Call">
+          <i class="fa-solid fa-phone"></i>
         </a>
-        <a id="topWaBtn" href="https://wa.me/919700924018" target="_blank" class="bg-green-500 hover:bg-green-400 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
-          <i class="fa-brands fa-whatsapp"></i> <span class="hidden sm:inline" data-i18n="wa">WhatsApp</span>
+        <a id="topWaBtn" href="https://wa.me/919700924018" target="_blank" class="bg-[#25D366] hover:opacity-90 text-white text-xs font-bold p-2 rounded-lg" title="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== ADMIN PANEL (ONLY VIA ?admin=1 OR ?mode=admin) ==================== -->
-  <section id="adminGateSection" class="hidden max-w-xl w-full mx-auto my-6 px-4">
-    <div class="bg-slate-900 text-white rounded-2xl p-6 border-2 border-amber-400 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-extrabold text-amber-300"><i class="fa-solid fa-lock mr-1.5"></i> Admin Access (WhatsApp OTP + PIN)</h2>
-        <button onclick="exitAdminMode()" class="text-xs bg-slate-800 px-3 py-1 rounded-lg text-slate-300">Exit</button>
+  <!-- ==================== SECRET ADMIN LOGIN MODAL (5 TAPS ON LOGO) ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-white rounded-2xl max-w-md w-full p-6 border-2 border-amber-400 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold text-amber-300"><i class="fa-solid fa-shield-halved mr-1.5"></i> Admin Login (WhatsApp OTP + PIN)</h3>
+        <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
       </div>
 
+      <!-- Step 1: Mobile -->
       <div id="gateStep1" class="space-y-3 text-xs">
-        <input id="gatePhone" type="text" inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Admin Mobile (10 digits)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold" />
-        <button onclick="sendGateOtp()" class="w-full bg-green-500 hover:bg-green-400 text-slate-950 font-extrabold py-2.5 rounded-xl">
-          <i class="fa-brands fa-whatsapp mr-1"></i> Send OTP on WhatsApp
+        <label class="block font-bold text-slate-300">1. Admin Mobile Number</label>
+        <input id="gatePhone" type="text" inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold" />
+        <button onclick="sendGateOtp()" class="w-full bg-[#25D366] text-slate-950 font-extrabold py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-base"></i> Send OTP to WhatsApp
         </button>
       </div>
 
+      <!-- Step 2: OTP -->
       <div id="gateStep2" class="hidden space-y-3 text-xs">
         <p id="gateOtpBanner" class="bg-emerald-950 text-emerald-300 p-2.5 rounded-xl border border-emerald-700 font-bold"></p>
-        <input id="gateOtp" type="text" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Enter 4-Digit OTP" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-extrabold text-center tracking-widest" />
-        <button onclick="checkGateOtp()" class="w-full bg-sky-500 hover:bg-sky-400 text-white font-extrabold py-2.5 rounded-xl">Verify OTP</button>
+        <label class="block font-bold text-slate-300">2. Enter 4-Digit OTP</label>
+        <input id="gateOtp" type="text" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="4-Digit OTP" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-extrabold text-center tracking-widest" />
+        <button onclick="checkGateOtp()" class="w-full bg-sky-500 text-white font-extrabold py-2.5 rounded-xl">Verify OTP</button>
       </div>
 
+      <!-- Step 3: 4-Digit PIN -->
       <div id="gateStep3" class="hidden space-y-3 text-xs">
-        <input id="gatePin" type="password" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="4-Digit PIN (Default: 1234)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-amber-400 text-white font-extrabold text-center tracking-[0.4em]" />
-        <button onclick="checkGatePin()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 rounded-xl">Open Admin ON/OFF Controls</button>
+        <label class="block font-bold text-amber-300">3. Enter 4-Digit Secret PIN</label>
+        <input id="gatePin" type="password" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-amber-400 text-white font-extrabold text-center tracking-[0.4em]" />
+        <button onclick="checkGatePin()" class="w-full bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl">Unlock Admin Studio</button>
       </div>
+
       <p id="gateError" class="hidden text-xs font-bold text-rose-400"></p>
     </div>
-  </section>
+  </div>
 
-  <!-- ADMIN ON/OFF SWITCHBOARD -->
-  <section id="adminSwitchboard" class="hidden max-w-5xl w-full mx-auto my-6 px-4">
-    <div class="bg-slate-900 text-white rounded-2xl p-5 border-2 border-amber-400 shadow-xl space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+  <!-- ==================== ADMIN STUDIO DASHBOARD (ZYADASHOP STYLE CONTROL) ==================== -->
+  <section id="adminStudioPanel" class="hidden bg-slate-900 text-white border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <span class="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2 py-0.5 rounded">ADMIN ON / OFF</span>
-          <h2 class="text-lg font-extrabold text-amber-300 mt-1">అడ్మిన్ కంట్రోల్ స్విచ్‌లు (Only ON / OFF Buttons)</h2>
+          <span class="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded">ADMIN STUDIO</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-amber-300 mt-1">Ai Raj Hub — పూర్తి నియంత్రణ & ON/OFF స్విచ్‌లు</h2>
         </div>
-        <button onclick="exitAdminMode()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Close Admin</button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shareStoreWithLogo()" class="bg-[#25D366] text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow">
+            <i class="fa-brands fa-whatsapp"></i> Share Store Link with Logo
+          </button>
+          <button onclick="closeAdminStudio()" class="bg-rose-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs">Close Admin</button>
+        </div>
       </div>
 
-      <!-- Pure ON/OFF Switch Grid -->
-      <div id="onOffSwitchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      <!-- Admin Sub-Navigation -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="switchAdmTab('switches')" id="atab-switches" class="atab px-3.5 py-2 rounded-xl font-extrabold bg-amber-400 text-slate-950">1. ON / OFF Switches</button>
+        <button onclick="switchAdmTab('addProp')" id="atab-addProp" class="atab px-3.5 py-2 rounded-xl font-extrabold bg-slate-800 text-slate-200">2. Add Property & Ref Income</button>
+        <button onclick="switchAdmTab('banners')" id="atab-banners" class="atab px-3.5 py-2 rounded-xl font-extrabold bg-slate-800 text-slate-200">3. 5 Slide Posters & Links</button>
+        <button onclick="switchAdmTab('settings')" id="atab-settings" class="atab px-3.5 py-2 rounded-xl font-extrabold bg-slate-800 text-slate-200">4. New PIN, Logo & Scroll Text</button>
+      </div>
 
-      <!-- Quick PIN & Ticker Update -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800 text-xs">
-        <input id="adminScrollTextInput" type="text" placeholder="పైన స్క్రోలింగ్ టెక్స్ట్ మార్చండి..." class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" />
-        <input id="adminNewPinInput" type="text" maxlength="4" inputmode="numeric" placeholder="కొత్త 4-అంకెల PIN" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white" />
-        <button onclick="saveAdminQuickUpdates()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2 px-4 rounded-xl">Save Text & PIN</button>
+      <!-- TAB 1: ON / OFF BUTTONS -->
+      <div id="apanel-switches" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+
+      <!-- TAB 2: ADD PROPERTY + REFERENCE INCOME -->
+      <div id="apanel-addProp" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+        <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 space-y-2.5">
+          <h3 class="font-extrabold text-amber-300 text-sm">➕ కొత్త ప్రాపర్టీ యాడ్ చేయండి</h3>
+          <input id="npTitle" type="text" placeholder="ప్రాపర్టీ పేరు (ఉదా: WRG-001 • 100 గజాల ప్లాట్)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="npCategory" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+              <option value="Open Plot">Open Plot</option>
+              <option value="Independent House">Independent House</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Ventures">Ventures</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Agricultural">Agricultural</option>
+            </select>
+            <input id="npPrice" type="text" placeholder="ధర (ఉదా: ₹32,00,000)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="npRefIncome" type="text" placeholder="రిఫరెన్స్ ఇన్‌కమ్ (ఉదా: ₹64,000 / 2%)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            <input id="npArea" type="text" placeholder="విస్తీర్ణం (ఉదా: 100 Sq. Yards)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          </div>
+          <input id="npLocation" type="text" placeholder="లొకేషన్ (ఉదా: పాత సరోజ్ టాకీస్ వెనక, వరంగల్)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="npEast" type="text" placeholder="తూర్పు (East)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            <input id="npWest" type="text" placeholder="పడమర (West)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            <input id="npNorth" type="text" placeholder="ఉత్తరం (North)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            <input id="npSouth" type="text" placeholder="దక్షిణం (South)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          </div>
+          <input id="npHighlights" type="text" placeholder="హైలైట్స్ (కామాతో: Railway Station, Market)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <input id="npMap" type="text" placeholder="Google Map Link" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <input id="npImgUrl" type="text" placeholder="Photo / Poster URL" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <input id="npImgFile" type="file" accept="image/*" class="text-[11px] text-slate-300" />
+          <textarea id="npDesc" rows="2" placeholder="వివరణ..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"></textarea>
+          <button onclick="addNewProperty()" class="w-full bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl">+ Save Property</button>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 space-y-2.5">
+          <h3 class="font-extrabold text-amber-300 text-sm">📋 ప్రస్తుత ప్రాపర్టీలు</h3>
+          <div id="adminManagedProps" class="space-y-2 max-h-[500px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 5 SLIDE POSTERS -->
+      <div id="apanel-banners" class="hidden space-y-3 text-xs">
+        <div id="adminBannersForm" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <button onclick="saveBannersFromAdmin()" class="bg-emerald-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl">Save 5 Slides</button>
+      </div>
+
+      <!-- TAB 4: NEW 4-DIGIT PIN, LOGO & SCROLL TEXT -->
+      <div id="apanel-settings" class="hidden bg-slate-800 p-4 rounded-2xl border border-slate-700 max-w-xl space-y-3 text-xs">
+        <h3 class="font-extrabold text-amber-300 text-sm">🔐 కొత్త 4-అంకెల PIN, Logo & స్క్రోలింగ్ టెక్స్ట్</h3>
+        <div>
+          <label class="block text-slate-300 mb-1">కొత్త 4-అంకెల PIN సెట్ చేయండి</label>
+          <input id="setPinInput" type="text" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold" />
+        </div>
+        <div>
+          <label class="block text-slate-300 mb-1">Logo URL లేదా ఫోన్ నుండి Logo అప్‌లోడ్</label>
+          <input id="setLogoUrlInput" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white mb-1.5" />
+          <input id="setLogoFileInput" type="file" accept="image/*" class="text-[11px] text-slate-300" />
+        </div>
+        <div>
+          <label class="block text-slate-300 mb-1">పైన లీగల్ స్క్రోలింగ్ టెక్స్ట్</label>
+          <textarea id="setScrollInput" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"></textarea>
+        </div>
+        <button onclick="saveSecurityAndBrand()" class="bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl">Save Settings</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== USER APP FLOW ==================== -->
+  <!-- ==================== MAIN CUSTOMER / STOREFRONT VIEW ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-6">
 
-    <!-- 2. POSTER SLIDE BAR (5 SLIDES • EVERY 3 SECONDS) -->
-    <section id="posterSlideSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div id="posterSlideBox" class="relative p-5 sm:p-7 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white min-h-[175px] flex flex-col justify-between cursor-pointer" onclick="clickCurrentPoster()">
-        <div class="flex items-center justify-between gap-2">
-          <span id="posterSlideBadge" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">POSTER 1 / 5</span>
+    <!-- 3. 5-POSTER SLIDE BAR (EVERY 3 SECONDS) -->
+    <section id="posterSlideSection" class="rounded-2xl shadow-md overflow-hidden border border-slate-200 bg-slate-900 text-white">
+      <div onclick="openActivePosterLink()" class="cursor-pointer relative p-5 sm:p-7 min-h-[185px] flex flex-col justify-between bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900">
+        <div class="flex items-center justify-between">
+          <span id="slideNumBadge" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">SLIDE 1 / 5</span>
           <span class="text-[11px] text-amber-200 font-semibold">3s Auto Slide • Tap Link</span>
         </div>
         <div class="my-3">
-          <h2 id="posterSlideTitle" class="text-lg sm:text-2xl font-extrabold text-amber-300"></h2>
-          <p id="posterSlideSub" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+          <h2 id="slideTitleText" class="text-lg sm:text-2xl font-extrabold text-amber-300"></h2>
+          <p id="slideSubText" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
         </div>
         <div class="flex items-center justify-between">
-          <span id="posterSlideCta" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-amber-300">
-            Open Link <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span id="slideActionLabel" class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-lg text-xs font-extrabold text-amber-300">
+            Explore <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </span>
-          <div id="posterSlideDots" class="flex items-center gap-1.5" onclick="event.stopPropagation()"></div>
+          <div id="slideDotsBar" class="flex items-center gap-1.5" onclick="event.stopPropagation()"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. RIGHT BELOW POSTER SLIDER: HOW THIS APP WORKS -->
-    <section id="howItWorksSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-2">
+    <!-- 4. RIGHT BELOW SLIDER: HOW OUR APP WORKS FOR BUYERS & SELLERS -->
+    <section id="howItWorksSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
       <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-        <i class="fa-solid fa-circle-info text-blue-700"></i>
-        <span data-i18n="howTitle">మన యాప్ ఎలా పని చేస్తుంది? (How Ai Raj Hub Works)</span>
+        <i class="fa-solid fa-handshake text-blue-700"></i>
+        <span>కొనేవారికి & అమ్మేవారికి మన Ai Raj Hub యాప్ ఎలా పని చేస్తుంది?</span>
       </h2>
-      <p id="howItWorksText" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-        కింద ఉన్న <strong>ప్రాపర్టీ ఐకాన్స్</strong> ద్వారా మీకు కావాల్సిన కేటగిరీని ఎంచుకోండి. ప్రతి ప్రాపర్టీ ఫోటో కిందనే ధర, 4 దిశల కొలతలు (తూర్పు, పడమర, ఉత్తరం, దక్షిణం), హైలైట్స్, Google మ్యాప్, కాలిక్యులేటర్, షేర్ మరియు WhatsApp ఎంక్వైరీ వివరాలు స్పష్టంగా కనిపిస్తాయి.
-      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 space-y-1">
+          <p class="font-extrabold text-blue-950">🏠 కొనేవారికి (For Buyers):</p>
+          <p class="text-slate-700 leading-relaxed">
+            కింద ఉన్న ప్రాపర్టీ ఐకాన్స్ ద్వారా ప్లాట్లు, ఇళ్లు, ఫ్లాట్లు, వెంచర్లు లేదా వ్యవసాయ భూములను ఎంచుకోండి. ప్రతి ఫోటో కిందనే ధర, రిఫరెన్స్ వివరాలు, <strong>తూర్పు–పడమర–ఉత్తరం–దక్షిణం</strong> కొలతలు, హైలైట్స్, <strong>Google Map</strong> మరియు డైరెక్ట్ WhatsApp ఎంక్వైరీ ఉంటాయి.
+          </p>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-3.5 space-y-1">
+          <p class="font-extrabold text-amber-950">📄 అమ్మేవారికి & ఓనర్లకు (For Sellers & Owners):</p>
+          <p class="text-slate-700 leading-relaxed">
+            లింక్ డాక్యుమెంట్లు, EC, <strong>MOU + e-Signature</strong>, ఫోటోలు/వీడియోలు/PDF వివరాలు మరియు 2% స్టాండర్డ్ నిబంధనలతో మీ ఆస్తిని పారదర్శకంగా, వేగంగా సరైన కొనుగోలుదారులకు చేర్చవచ్చు.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. PROPERTIES ICONS -->
+    <!-- 5. PROPERTIES ICONS -->
     <section id="propertiesIconsSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
       <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
         <i class="fa-solid fa-shapes text-amber-500"></i>
-        <span data-i18n="iconsTitle">ప్రాపర్టీస్ ఐకాన్స్ (Property Icons)</span>
+        <span>ప్రాపర్టీస్ ఐకాన్స్ (Property Categories)</span>
       </h2>
-
-      <div id="propertyIconsRow" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-center">
-        <button onclick="selectCategory('ALL')" data-filter="ALL" class="prop-icon-btn p-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex flex-col items-center gap-1.5 shadow-sm">
-          <i class="fa-solid fa-border-all text-lg text-amber-400"></i>
-          <span>All / అన్నీ</span>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-center">
+        <button onclick="filterCategory('ALL')" data-cat="ALL" class="cat-icon-btn p-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-border-all text-lg text-amber-400"></i><span>All / అన్నీ</span>
         </button>
-        <button onclick="selectCategory('Open Plot')" data-filter="Open Plot" class="prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i class="fa-solid fa-vector-square text-lg text-blue-600"></i>
-          <span>Open Plots</span>
+        <button onclick="filterCategory('Open Plot')" data-cat="Open Plot" class="cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-vector-square text-lg text-blue-600"></i><span>Open Plots</span>
         </button>
-        <button onclick="selectCategory('Independent House')" data-filter="Independent House" class="prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i class="fa-solid fa-house-chimney text-lg text-emerald-600"></i>
-          <span>Houses</span>
+        <button onclick="filterCategory('Independent House')" data-cat="Independent House" class="cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-house-chimney text-lg text-emerald-600"></i><span>Houses</span>
         </button>
-        <button onclick="selectCategory('Apartment')" data-filter="Apartment" class="prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i class="fa-solid fa-city text-lg text-indigo-600"></i>
-          <span>Apartments</span>
+        <button onclick="filterCategory('Apartment')" data-cat="Apartment" class="cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-city text-lg text-indigo-600"></i><span>Apartments</span>
         </button>
-        <button onclick="selectCategory('Ventures')" data-filter="Ventures" class="prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i class="fa-solid fa-map-location-dot text-lg text-amber-600"></i>
-          <span>Ventures</span>
+        <button onclick="filterCategory('Ventures')" data-cat="Ventures" class="cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-map-location-dot text-lg text-amber-600"></i><span>Ventures</span>
         </button>
-        <button onclick="selectCategory('Commercial')" data-filter="Commercial" class="prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i class="fa-solid fa-building text-lg text-rose-600"></i>
-          <span>Buildings</span>
+        <button onclick="filterCategory('Commercial')" data-cat="Commercial" class="cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-building text-lg text-rose-600"></i><span>Buildings</span>
         </button>
-        <button onclick="selectCategory('Agricultural')" data-filter="Agricultural" class="prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i class="fa-solid fa-seedling text-lg text-green-600"></i>
-          <span>Farm Land</span>
+        <button onclick="filterCategory('Agricultural')" data-cat="Agricultural" class="cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5">
+          <i class="fa-solid fa-seedling text-lg text-green-600"></i><span>Farm Land</span>
         </button>
       </div>
     </section>
 
-    <!-- 5. PROPERTIES LIST: PHOTO FIRST -> EVERYTHING BELOW PHOTO -->
+    <!-- 6. PROPERTIES LIST (PHOTO FIRST -> EVERYTHING BELOW PHOTO INCLUDING REFERENCE INCOME) -->
     <section id="propertiesListSection" class="space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-house-circle-check text-blue-800"></i>
-          <span data-i18n="propsHeading">ప్రాపర్టీలు (Properties)</span>
-        </h2>
-        <span id="propCountBadge" class="text-xs font-bold bg-blue-100 text-blue-900 px-3 py-1 rounded-full"></span>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">ప్రాపర్టీ వివరాలు (Properties)</h2>
+        <span id="propCountTag" class="text-xs font-extrabold bg-blue-100 text-blue-900 px-3 py-1 rounded-full"></span>
       </div>
-
-      <div id="propertiesCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="propertiesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- OPTIONAL SECTIONS (TOGGLED BY ADMIN ON/OFF) -->
+    <!-- 7. REFERENCE INCOME & DEAL CALCULATOR -->
     <section id="calculatorSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
       <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-        <i class="fa-solid fa-calculator text-indigo-600"></i> Price & Advance Calculator
+        <i class="fa-solid fa-coins text-amber-500"></i> Price, Balance & Reference Income Calculator
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         <div>
           <label class="block font-bold text-slate-700 mb-1">Sq. Yards (గజాలు)</label>
-          <input id="cYards" type="number" value="100" oninput="calcDeal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          <input id="cYards" type="number" value="100" oninput="runCalc()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">Rate / Sq.Yd (₹)</label>
-          <input id="cRate" type="number" value="32000" oninput="calcDeal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          <input id="cRate" type="number" value="32000" oninput="runCalc()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">Advance (₹)</label>
-          <input id="cAdv" type="number" value="1500000" oninput="calcDeal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          <input id="cAdv" type="number" value="1500000" oninput="runCalc()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Reference Income (%)</label>
+          <input id="cRefPct" type="number" step="0.5" value="2" oninput="runCalc()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-3 bg-slate-900 text-white p-4 rounded-xl text-center">
+      <div class="grid grid-cols-3 gap-3 bg-slate-900 text-white p-4 rounded-xl text-center">
         <div>
-          <p class="text-[11px] text-amber-300">Total Value</p>
-          <p id="cTotalOut" class="text-base sm:text-lg font-extrabold text-amber-400">₹32,00,000</p>
+          <p class="text-[11px] text-amber-200">Total Value</p>
+          <p id="outTotal" class="text-sm sm:text-lg font-extrabold text-amber-400">₹32,00,000</p>
         </div>
         <div>
-          <p class="text-[11px] text-emerald-300">Balance Amount</p>
-          <p id="cBalOut" class="text-base sm:text-lg font-extrabold text-emerald-400">₹17,00,000</p>
+          <p class="text-[11px] text-sky-200">Balance Due</p>
+          <p id="outBal" class="text-sm sm:text-lg font-extrabold text-sky-300">₹17,00,000</p>
+        </div>
+        <div>
+          <p class="text-[11px] text-emerald-200">Reference Income</p>
+          <p id="outRefInc" class="text-sm sm:text-lg font-extrabold text-emerald-400">₹64,000</p>
         </div>
       </div>
     </section>
 
-    <section id="mouSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2 text-xs sm:text-sm">
+    <!-- 8. MOU + OWNER DOCUMENTS + E-SIGNATURE PAD -->
+    <section id="mouSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
       <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-        <i class="fa-solid fa-file-contract text-amber-600"></i> MOU, Docs & Terms (2% Standard)
+        <i class="fa-solid fa-file-signature text-blue-700"></i> MOU, Owner Documents & e-Signature (2% Standard Terms)
       </h2>
-      <p class="text-slate-700">
-        అసలు లింక్ డాక్యుమెంట్లు, తాజా EC, కొలతలు, MOU మరియు 2% సేవా/కన్సల్టెన్సీ నిబంధనలు అంగీకారం మేరకు స్పష్టంగా ఉంటాయి.
-      </p>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs space-y-1.5 text-slate-800">
+        <p><strong>1. Legal & Document Verification:</strong> 1997–2026 లింక్ డాక్యుమెంట్లు, తాజా EC, మ్యుటేషన్ మరియు హద్దులు తనిఖీ చేయబడతాయి.</p>
+        <p><strong>2. Reference Income & 2% Terms:</strong> పరస్పర అంగీకారంతో కుదుర్చుకున్న రేటు / 2% రిఫరెన్స్ ఇన్‌కమ్ మరియు MOU నిబంధనలు వర్తిస్తాయి.</p>
+      </div>
+
+      <!-- Document / Photo / Video / PDF Upload -->
+      <div class="space-y-2 text-xs">
+        <p class="font-extrabold text-slate-800">📎 Attach Owner Documents / Photos / Videos / PDF:</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="docNameInput" type="text" placeholder="Document Label (ఉదా: Sale Deed 4891/2026, EC, MOU)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300" />
+          <input id="docFileInput" type="file" accept="image/*,video/*,.pdf,.doc,.docx" class="text-xs" />
+          <button onclick="attachOwnerFile()" class="bg-slate-900 text-white font-bold px-4 py-2 rounded-xl">Attach</button>
+        </div>
+        <div id="attachedDocsBox" class="space-y-1.5"></div>
+      </div>
+
+      <!-- e-Signature Canvas Pad -->
+      <div class="border-t pt-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <p class="font-extrabold text-slate-900">✍️ Digital e-Signature (ఇక్కడ వేలితో సంతకం చేయండి):</p>
+          <button onclick="clearSignaturePad()" class="text-rose-600 font-bold underline">Clear Signature</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="signerNameInput" type="text" placeholder="Signer Full Name / సంతకందారు పేరు" class="px-3 py-2 rounded-xl border border-slate-300" />
+          <input id="signerRoleInput" type="text" placeholder="Role (Owner / Buyer / Mediator)" class="px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <canvas id="eSignCanvas" width="520" height="140" class="w-full h-36 bg-slate-50 border-2 border-dashed border-slate-400 rounded-xl touch-none cursor-crosshair"></canvas>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveESignature()" class="bg-emerald-600 text-white font-extrabold px-4 py-2 rounded-xl">
+            <i class="fa-solid fa-check mr-1"></i> Save e-Signature
+          </button>
+          <span id="eSignStatus" class="text-xs font-bold text-emerald-700 self-center"></span>
+        </div>
+        <img id="savedSignPreview" class="hidden h-20 border rounded-lg bg-white p-1" alt="Saved e-Signature" />
+      </div>
     </section>
 
   </main>
 
-  <!-- FOOTER WITH TRUE SOCIAL MEDIA COLORS -->
-  <footer class="bg-slate-900 text-white py-6 mt-8">
+  <!-- 9. FOOTER WITH ORIGINAL SOCIAL MEDIA BRAND COLORS -->
+  <footer class="bg-slate-950 text-white py-6 mt-8">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left">
         <p class="font-extrabold text-amber-300 text-sm">Ai Raj Hub • Digital Real Estate & Media</p>
-        <p class="text-xs text-slate-300">Warangal, Telangana</p>
+        <p class="text-xs text-slate-300">Warangal, Telangana • 100% Verified Deals</p>
       </div>
-
-      <!-- True Brand Colors on Social Icons -->
       <div class="flex items-center gap-3">
-        <a href="https://whatsapp.com" target="_blank" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center text-lg shadow hover:scale-105 transition">
+        <a id="footWaLink" href="https://wa.me/919700924018" target="_blank" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center text-lg shadow hover:scale-105 transition">
           <i class="fa-brands fa-whatsapp"></i>
         </a>
         <a href="https://youtube.com" target="_blank" aria-label="YouTube" class="w-10 h-10 rounded-full bg-[#FF0000] text-white flex items-center justify-center text-lg shadow hover:scale-105 transition">
@@ -278,268 +411,161 @@
   </footer>
 
   <script>
-    const DEFAULT_STATE = {
+    const DEFAULT_LOGO = "https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261123-WA0021.jpg";
+
+    const DEFAULT_DATA = {
       phone: "9700924018",
       pin: "1234",
-      logoUrl: "",
-      scrollText: "✨ Ai Raj Hub — వరంగల్ & చుట్టుపక్కల వెరిఫైడ్ ప్లాట్లు, ఇళ్లు, వెంచర్లు • పాత సరోజ్ టాకీస్ వెనకాల 100 గజాల ప్లాట్ • డైరెక్ట్ సైట్ విజిట్ & పక్కా డాక్యుమెంటేషన్ ✨",
+      logoUrl: DEFAULT_LOGO,
+      scrollText: "✨ Ai Raj Hub — 100% పక్కా లీగల్ వెరిఫికేషన్, లింక్ డాక్యుమెంట్లు, EC, MOU & పారదర్శక లావాదేవీలతో ప్రతి ప్రాపర్టీని అన్ని విధాలుగా తనిఖీ చేసిన తర్వాతే అందిస్తున్న నమ్మకమైన డిజిటల్ రియల్ ఎస్టేట్ వేదిక! ✨",
       switches: {
         topScroll: true,
         posterSlider: true,
         howItWorks: true,
         propertyIcons: true,
-        calculator: true,
-        mouDocs: true,
+        showRefIncome: true,
         showDirections: true,
         showHighlights: true,
         showMapBtn: true,
-        showShareBtn: true
+        calculator: true,
+        mouDocs: true
       },
-      posters: [
-        { title: "WRG-001 • 100 Sq.Yd Plot Behind Old Saroj Talkies", sub: "Central Warangal • Link Docs & Mutation Ready", link: "https://maps.google.com/?q=Old+Saroj+Talkies+Warangal", cta: "View Location" },
-        { title: "100% Verified Open Plots & Ventures in Warangal", sub: "Direct Site Visit & Clear Boundaries", link: "#propertiesListSection", cta: "Browse Plots" },
-        { title: "Instant Price, Advance & Balance Calculator", sub: "Check Total Value & Balance in One Tap", link: "#calculatorSection", cta: "Open Calculator" },
-        { title: "MOU, Owner Documents & 2% Standard Terms", sub: "Transparent Deal & Verification Process", link: "#mouSection", cta: "View Terms" },
-        { title: "Promote Your Property or Business on Ai Raj Hub", sub: "Direct WhatsApp & Call Enquiry Support", link: "https://wa.me/919700924018", cta: "WhatsApp Now" }
+      banners: [
+        { title: "WRG-001 • 100 గజాల ప్లాట్ (పాత సరోజ్ టాకీస్ వెనక, వరంగల్)", sub: "1997–2026 Link Docs & Mutation Ready • Direct Site Visit", link: "#propertiesListSection" },
+        { title: "100% పక్కా లీగల్ వెరిఫికేషన్ — Open Plots & Ventures", sub: "తూర్పు–పడమర–ఉత్తరం–దక్షిణం కొలతలు & హద్దులతో", link: "#propertiesListSection" },
+        { title: "Reference Income & Deal Calculator", sub: "ధర, అడ్వాన్స్, బ్యాలెన్స్ & రిఫరెన్స్ ఇన్‌కమ్ లెక్కించండి", link: "#calculatorSection" },
+        { title: "Digital MOU, Owner Docs & e-Signature", sub: "2% స్టాండర్డ్ నిబంధనలు & ఆన్‌లైన్ సంతకం సౌకర్యం", link: "#mouSection" },
+        { title: "మీ ప్రాపర్టీ లేదా బిజినెస్ ప్రమోషన్ కోసం సంప్రదించండి", sub: "Ai Raj Hub • Warangal Digital Real Estate", link: "https://wa.me/919700924018" }
       ],
       properties: [
         {
           id: "WRG-001",
           category: "Open Plot",
           title: "WRG-001 • 100 గజాల ప్లాట్ (పాత సరోజ్ టాకీస్ వెనక)",
-          refAmount: "₹32,00,000",
+          price: "₹32,00,000",
+          refIncome: "₹64,000 (2%)",
           area: "100 Sq. Yards",
           location: "పాత సరోజ్ టాకీస్ వెనక, వరంగల్",
           east: "రోడ్డు / పక్క స్థలం",
           west: "హద్దు / పక్క స్థలం",
           north: "హద్దు / పక్క స్థలం",
           south: "హద్దు / పక్క స్థలం",
-          highlights: ["Railway Station దగ్గర", "సెంటర్ ఆఫ్ వరంగల్", "నివాస ప్రాంతం", "హద్దు రాళ్లు ఉన్నాయి"],
+          highlights: ["Railway Station దగ్గర", "సెంటర్ ఆఫ్ వరంగల్", "హద్దు రాళ్లు ఉన్నాయి"],
           mapUrl: "https://maps.google.com/?q=Old+Saroj+Talkies+Warangal",
-          desc: "వరంగల్ పాత సరోజ్ టాకీస్ వెనకాల ఉన్న ప్రైమ్ 100 గజాల ప్లాట్. లింక్ డాక్యుమెంట్లు మరియు మ్యుటేషన్ వివరాలు అందుబాటులో ఉన్నాయి.",
-          image: ""
+          image: DEFAULT_LOGO,
+          desc: "వరంగల్ పాత సరోజ్ టాకీస్ వెనకాల ఉన్న ప్రైమ్ 100 గజాల ప్లాట్. 1997–2026 లింక్ డాక్యుమెంట్లు మరియు మ్యుటేషన్ వివరాలు పక్కాగా ఉన్నాయి."
         },
         {
           id: "WRG-002",
           category: "Independent House",
           title: "WRG-002 • 2BHK ఇండిపెండెంట్ హౌస్ — శివనగర్",
-          refAmount: "₹58,00,000",
+          price: "₹58,00,000",
+          refIncome: "₹1,16,000 (2%)",
           area: "165 Sq. Yards",
           location: "శివనగర్, వరంగల్",
           east: "30 అడుగుల రోడ్డు",
           west: "పక్క ఇల్లు",
           north: "ఖాళీ స్థలం",
           south: "పక్క ఇల్లు",
-          highlights: ["మంచి నీరు & కరెంట్", "ప్రశాంతమైన కాలనీ", "మెయిన్ రోడ్డుకు దగ్గర"],
+          highlights: ["మంచి నీరు & కరెంట్", "ప్రశాంతమైన కాలనీ"],
           mapUrl: "https://maps.google.com/?q=Shiva+Nagar+Warangal",
-          desc: "నివాసానికి అనుకూలమైన స్వతంత్ర ఇల్లు, శివనగర్, వరంగల్.",
-          image: ""
+          image: DEFAULT_LOGO,
+          desc: "నివాసానికి అనుకూలమైన స్వతంత్ర ఇల్లు, శివనగర్, వరంగల్."
         }
-      ]
+      ],
+      docs: [],
+      signature: null
     };
 
-    let state = JSON.parse(localStorage.getItem("arh_v3_state")) || DEFAULT_STATE;
-    state.switches = { ...DEFAULT_STATE.switches, ...(state.switches || {}) };
+    let appData = JSON.parse(localStorage.getItem("arh_v4_data")) || DEFAULT_DATA;
+    appData.switches = { ...DEFAULT_DATA.switches, ...(appData.switches || {}) };
 
-    let currentCategory = "ALL";
-    let posterIdx = 0;
-    let langTE = true;
-    let otpCode = "";
-    let adminLoggedIn = false;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let currentCat = "ALL";
+    let slideIdx = 0;
+    let generatedOtp = "";
+    let deferredInstallPrompt = null;
+    let isTelugu = true;
 
-    function saveState() {
-      localStorage.setItem("arh_v3_state", JSON.stringify(state));
+    function persistData() {
+      localStorage.setItem("arh_v4_data", JSON.stringify(appData));
     }
 
-    function init() {
-      applySettingsAndSwitches();
-      renderPosterSlide();
-      setInterval(() => {
-        if (state.switches.posterSlider) {
-          posterIdx = (posterIdx + 1) % state.posters.length;
-          renderPosterSlide();
-        }
-      }, 3000);
-      renderProperties();
-      renderSwitchboard();
-      calcDeal();
-      checkUrlAdminParam();
+    // Dynamic PWA Manifest so Install works cleanly
+    function injectDynamicManifest() {
+      const manifestObj = {
+        name: "Ai Raj Hub",
+        short_name: "Ai Raj Hub",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#0b1f3a",
+        theme_color: "#0b1f3a",
+        icons: [
+          { src: appData.logoUrl || DEFAULT_LOGO, sizes: "192x192", type: "image/jpeg" },
+          { src: appData.logoUrl || DEFAULT_LOGO, sizes: "512x512", type: "image/jpeg" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
     }
 
-    function applySettingsAndSwitches() {
-      document.getElementById("scrollingTextContent").textContent = state.scrollText;
-      document.getElementById("topScrollingBar").classList.toggle("hidden", !state.switches.topScroll);
-      document.getElementById("posterSlideSection").classList.toggle("hidden", !state.switches.posterSlider);
-      document.getElementById("howItWorksSection").classList.toggle("hidden", !state.switches.howItWorks);
-      document.getElementById("propertiesIconsSection").classList.toggle("hidden", !state.switches.propertyIcons);
-      document.getElementById("calculatorSection").classList.toggle("hidden", !state.switches.calculator);
-      document.getElementById("mouSection").classList.toggle("hidden", !state.switches.mouDocs);
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
 
-      document.getElementById("topCallBtn").href = `tel:+91${state.phone}`;
-      document.getElementById("topWaBtn").href = `https://wa.me/91${state.phone}`;
-      document.getElementById("adminScrollTextInput").value = state.scrollText;
-      document.getElementById("adminNewPinInput").value = state.pin;
-
-      if (state.logoUrl) {
-        const img = document.getElementById("hdrLogoImg");
-        img.src = state.logoUrl;
-        img.classList.remove("hidden");
-      }
-    }
-
-    function toggleLang() {
-      langTE = !langTE;
-      document.getElementById("langSwitchBtn").textContent = langTE ? "EN" : "తె";
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (k === "howTitle") el.textContent = langTE ? "మన యాప్ ఎలా పని చేస్తుంది? (How Ai Raj Hub Works)" : "How Ai Raj Hub Works";
-        if (k === "iconsTitle") el.textContent = langTE ? "ప్రాపర్టీస్ ఐకాన్స్ (Property Icons)" : "Property Icons";
-        if (k === "propsHeading") el.textContent = langTE ? "ప్రాపర్టీలు (Properties)" : "Properties";
-        if (k === "call") el.textContent = langTE ? "కాల్" : "Call";
-        if (k === "wa") el.textContent = langTE ? "వాట్సాప్" : "WhatsApp";
-      });
-    }
-
-    // Poster Slide Bar (5 slides, 3s)
-    function renderPosterSlide() {
-      const p = state.posters[posterIdx] || state.posters[0];
-      document.getElementById("posterSlideBadge").textContent = `POSTER ${posterIdx + 1} / ${state.posters.length}`;
-      document.getElementById("posterSlideTitle").textContent = p.title;
-      document.getElementById("posterSlideSub").textContent = p.sub;
-      document.getElementById("posterSlideCta").innerHTML = `${p.cta} <i class="fa-solid fa-arrow-up-right-from-square"></i>`;
-      document.getElementById("posterSlideDots").innerHTML = state.posters.map((_, i) => `
-        <button onclick="posterIdx=${i}; renderPosterSlide();" class="h-2 rounded-full transition-all ${i === posterIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/40'}"></button>
-      `).join("");
-    }
-
-    function clickCurrentPoster() {
-      const p = state.posters[posterIdx];
-      if (!p || !p.link) return;
-      if (p.link.startsWith("#")) {
-        const el = document.querySelector(p.link);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+    async function triggerAppInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
       } else {
-        window.open(p.link, "_blank", "noopener,noreferrer");
+        alert("📲 యాప్ ఇన్‌స్టాల్ / షార్ట్‌కట్ కోసం:\nChrome కుడివైపు పైన ఉన్న 3 చుక్కలు (⋮) నొక్కి 'Add to Home screen' లేదా 'Create shortcut' ఎంచుకోండి.");
       }
     }
 
-    // Property Icons Filter
-    function selectCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll(".prop-icon-btn").forEach(btn => {
-        const active = btn.getAttribute("data-filter") === cat;
-        btn.className = active
-          ? "prop-icon-btn p-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex flex-col items-center gap-1.5 shadow-sm"
-          : "prop-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5";
-      });
-      renderProperties();
-    }
-
-    // Render Properties: Photo first, everything else below photo (no empty boxes)
-    function renderProperties() {
-      const list = state.properties.filter(p => currentCategory === "ALL" || p.category === currentCategory);
-      document.getElementById("propCountBadge").textContent = `${list.length} Properties`;
-
-      document.getElementById("propertiesCardsContainer").innerHTML = list.map(p => `
-        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-          <!-- Photo / Visual Banner First -->
-          <div class="relative bg-gradient-to-br from-blue-950 to-slate-800 text-white p-5 flex items-center justify-between">
-            ${p.image ? `<img src="${p.image}" alt="${p.title}" class="absolute inset-0 w-full h-full object-cover opacity-55" onerror="this.remove();" />` : ''}
-            <div class="relative z-10">
-              <span class="text-[10px] font-extrabold uppercase bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">${p.category}</span>
-              <h3 class="text-base sm:text-lg font-extrabold mt-1.5">${p.title}</h3>
-              <p class="text-xs text-slate-200"><i class="fa-solid fa-location-dot text-amber-300 mr-1"></i>${p.location} • ${p.area}</p>
-            </div>
-            <div class="relative z-10 text-right bg-black/40 px-3 py-2 rounded-xl">
-              <p class="text-[10px] text-amber-200">Reference</p>
-              <p class="text-sm sm:text-base font-extrabold text-amber-300">${p.refAmount}</p>
-            </div>
-          </div>
-
-          <!-- Everything Below Photo -->
-          <div class="p-4 space-y-3 text-xs sm:text-sm flex-1 flex flex-col justify-between">
-            <div class="space-y-3">
-              <p class="text-slate-700">${p.desc}</p>
-
-              ${state.switches.showDirections ? `
-                <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
-                  <div><strong>తూర్పు (East):</strong> ${p.east}</div>
-                  <div><strong>పడమర (West):</strong> ${p.west}</div>
-                  <div><strong>ఉత్తరం (North):</strong> ${p.north}</div>
-                  <div><strong>దక్షిణం (South):</strong> ${p.south}</div>
-                </div>
-              ` : ''}
-
-              ${state.switches.showHighlights && p.highlights?.length ? `
-                <div class="flex flex-wrap gap-1.5">
-                  ${p.highlights.map(h => `<span class="bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full">${h}</span>`).join("")}
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-bold">
-              ${state.switches.showMapBtn && p.mapUrl ? `
-                <a href="${p.mapUrl}" target="_blank" class="bg-blue-700 hover:bg-blue-600 text-white px-3.5 py-2 rounded-xl flex items-center gap-1.5">
-                  <i class="fa-solid fa-map-location-dot"></i> Google Map
-                </a>
-              ` : ''}
-              ${state.switches.showShareBtn ? `
-                <button onclick="shareProp('${p.id}')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl font-extrabold flex items-center gap-1.5">
-                  <i class="fa-solid fa-share-nodes"></i> Share
-                </button>
-              ` : ''}
-              <a href="https://wa.me/91${state.phone}?text=${encodeURIComponent('Enquiry: ' + p.title + ' (' + p.refAmount + ')')}" target="_blank" class="bg-green-600 hover:bg-green-500 text-white px-3.5 py-2 rounded-xl flex items-center gap-1.5 ml-auto">
-                <i class="fa-brands fa-whatsapp"></i> Enquiry
-              </a>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function shareProp(id) {
-      const p = state.properties.find(item => item.id === id);
-      if (!p) return;
-      const txt = `🏡 *${p.title}*\n📍 ${p.location} (${p.area})\n💰 Ref: ${p.refAmount}\n📐 E: ${p.east} | W: ${p.west} | N: ${p.north} | S: ${p.south}\n🔗 ${window.location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
-    }
-
-    function calcDeal() {
-      const y = Number(document.getElementById("cYards").value) || 0;
-      const r = Number(document.getElementById("cRate").value) || 0;
-      const a = Number(document.getElementById("cAdv").value) || 0;
-      const tot = y * r;
-      const bal = Math.max(tot - a, 0);
-      document.getElementById("cTotalOut").textContent = "₹" + tot.toLocaleString("en-IN");
-      document.getElementById("cBalOut").textContent = "₹" + bal.toLocaleString("en-IN");
-    }
-
-    // Admin Mode via URL (?admin=1 or ?mode=admin)
-    function checkUrlAdminParam() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("admin") === "1" || params.get("mode") === "admin") {
-        document.getElementById("adminGateSection").classList.remove("hidden");
+    // 5 Taps on Logo -> Admin Login
+    function handleLogoSecretTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminLogin();
       }
     }
 
-    function exitAdminMode() {
-      adminLoggedIn = false;
-      document.getElementById("adminGateSection").classList.add("hidden");
-      document.getElementById("adminSwitchboard").classList.add("hidden");
+    function openAdminLogin() {
+      document.getElementById("gatePhone").value = "";
+      document.getElementById("gateOtp").value = "";
+      document.getElementById("gatePin").value = "";
+      document.getElementById("gateError").classList.add("hidden");
+      document.getElementById("gateStep1").classList.remove("hidden");
+      document.getElementById("gateStep2").classList.add("hidden");
+      document.getElementById("gateStep3").classList.add("hidden");
+      document.getElementById("adminLoginModal").classList.remove("hidden");
+    }
+
+    function closeAdminLogin() {
+      document.getElementById("adminLoginModal").classList.add("hidden");
     }
 
     function sendGateOtp() {
       const mob = document.getElementById("gatePhone").value.trim();
       const err = document.getElementById("gateError");
-      if (mob !== state.phone) {
-        err.textContent = `Admin number must match ${state.phone}`;
+      if (mob !== appData.phone) {
+        err.textContent = "❌ Admin మొబైల్ నంబర్ సరిగ్గా లేదు (" + appData.phone + ")";
         err.classList.remove("hidden");
         return;
       }
       err.classList.add("hidden");
-      otpCode = String(Math.floor(1000 + Math.random() * 9000));
-      window.open(`https://wa.me/91${mob}?text=${encodeURIComponent("Ai Raj Hub Admin OTP: " + otpCode)}`, "_blank", "noopener,noreferrer");
-      document.getElementById("gateOtpBanner").textContent = `OTP sent to WhatsApp: ${otpCode}`;
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      window.open(`https://wa.me/91${mob}?text=${encodeURIComponent("🔐 Ai Raj Hub Admin OTP: " + generatedOtp)}`, "_blank", "noopener,noreferrer");
+      document.getElementById("gateOtpBanner").textContent = `WhatsApp OTP: ${generatedOtp}`;
       document.getElementById("gateStep1").classList.add("hidden");
       document.getElementById("gateStep2").classList.remove("hidden");
     }
@@ -547,8 +573,8 @@
     function checkGateOtp() {
       const val = document.getElementById("gateOtp").value.trim();
       const err = document.getElementById("gateError");
-      if (val !== otpCode) {
-        err.textContent = "Invalid OTP";
+      if (val !== generatedOtp) {
+        err.textContent = "❌ OTP తప్పుగా ఉంది!";
         err.classList.remove("hidden");
         return;
       }
@@ -560,63 +586,425 @@
     function checkGatePin() {
       const pin = document.getElementById("gatePin").value.trim();
       const err = document.getElementById("gateError");
-      if (pin !== state.pin) {
-        err.textContent = "Invalid PIN";
+      if (pin !== appData.pin) {
+        err.textContent = "❌ PIN తప్పుగా ఉంది!";
         err.classList.remove("hidden");
         return;
       }
       err.classList.add("hidden");
-      adminLoggedIn = true;
-      document.getElementById("adminGateSection").classList.add("hidden");
-      document.getElementById("adminSwitchboard").classList.remove("hidden");
+      closeAdminLogin();
+      document.getElementById("adminStudioPanel").classList.remove("hidden");
     }
 
-    const SWITCH_LABELS = [
-      ["topScroll", "Top Scrolling Bar"],
+    function closeAdminStudio() {
+      document.getElementById("adminStudioPanel").classList.add("hidden");
+    }
+
+    function switchAdmTab(tab) {
+      ["switches", "addProp", "banners", "settings"].forEach(t => {
+        document.getElementById("apanel-" + t).classList.add("hidden");
+        document.getElementById("atab-" + t).className = "atab px-3.5 py-2 rounded-xl font-extrabold bg-slate-800 text-slate-200";
+      });
+      document.getElementById("apanel-" + tab).classList.remove("hidden");
+      document.getElementById("atab-" + tab).className = "atab px-3.5 py-2 rounded-xl font-extrabold bg-amber-400 text-slate-950";
+    }
+
+    // Share Store Link with Logo from Admin
+    async function shareStoreWithLogo() {
+      const storeUrl = window.location.origin + window.location.pathname;
+      const msg = `✨ *Ai Raj Hub — Digital Real Estate & Media*\n100% పక్కా లీగల్ వెరిఫికేషన్, ప్లాట్లు, ఇళ్లు & వెంచర్లు.\n🔗 ${storeUrl}`;
+      try {
+        const res = await fetch(appData.logoUrl || DEFAULT_LOGO);
+        const blob = await res.blob();
+        const file = new File([blob], "Ai-Raj-Hub-Logo.jpg", { type: blob.type || "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Ai Raj Hub", text: msg });
+          return;
+        }
+      } catch (e) {}
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function toggleLang() {
+      isTelugu = !isTelugu;
+      document.getElementById("langSwitchBtn").textContent = isTelugu ? "EN" : "తె";
+    }
+
+    // 5-Slide Poster Bar (3s)
+    function renderSlide() {
+      const b = appData.banners[slideIdx] || appData.banners[0];
+      document.getElementById("slideNumBadge").textContent = `SLIDE ${slideIdx + 1} / ${appData.banners.length}`;
+      document.getElementById("slideTitleText").textContent = b.title;
+      document.getElementById("slideSubText").textContent = b.sub;
+      document.getElementById("slideDotsBar").innerHTML = appData.banners.map((_, i) => `
+        <button onclick="slideIdx=${i}; renderSlide();" class="h-2 rounded-full transition-all ${i === slideIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/40'}"></button>
+      `).join("");
+    }
+
+    function openActivePosterLink() {
+      const b = appData.banners[slideIdx];
+      if (!b || !b.link) return;
+      if (b.link.startsWith("#")) {
+        const target = document.querySelector(b.link);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.open(b.link, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function filterCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-icon-btn").forEach(btn => {
+        const active = btn.getAttribute("data-cat") === cat;
+        btn.className = active
+          ? "cat-icon-btn p-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex flex-col items-center gap-1.5"
+          : "cat-icon-btn p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 font-bold text-xs flex flex-col items-center gap-1.5";
+      });
+      renderProperties();
+    }
+
+    // Render Properties: Photo first, everything below photo
+    function renderProperties() {
+      const list = appData.properties.filter(p => currentCat === "ALL" || p.category === currentCat);
+      document.getElementById("propCountTag").textContent = `${list.length} Properties`;
+
+      document.getElementById("propertiesContainer").innerHTML = list.map(p => `
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+          <!-- Photo / Poster Banner -->
+          <div class="relative h-48 bg-gradient-to-br from-blue-950 to-slate-800 overflow-hidden">
+            <img src="${p.image || appData.logoUrl || DEFAULT_LOGO}" alt="${p.title}" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow">${p.category}</span>
+            <span class="absolute bottom-3 right-3 bg-slate-950/85 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-lg">${p.area}</span>
+          </div>
+
+          <!-- Everything Below Photo -->
+          <div class="p-4 space-y-3 text-xs sm:text-sm flex-1 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-extrabold text-slate-900">${p.title}</h3>
+              <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-rose-600 mr-1"></i>${p.location}</p>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50 p-3 rounded-xl border border-blue-100">
+                <div>
+                  <p class="text-[10px] text-slate-500 font-bold">Property Price</p>
+                  <p class="text-base font-extrabold text-blue-950">${p.price}</p>
+                </div>
+                ${appData.switches.showRefIncome ? `
+                  <div class="text-right">
+                    <p class="text-[10px] text-emerald-700 font-bold">Reference Income</p>
+                    <p class="text-sm font-extrabold text-emerald-700">${p.refIncome || '2% Standard'}</p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <p class="text-xs text-slate-700">${p.desc || ''}</p>
+
+              ${appData.switches.showDirections ? `
+                <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border text-xs">
+                  <div><strong>తూర్పు (East):</strong> ${p.east || '-'}</div>
+                  <div><strong>పడమర (West):</strong> ${p.west || '-'}</div>
+                  <div><strong>ఉత్తరం (North):</strong> ${p.north || '-'}</div>
+                  <div><strong>దక్షిణం (South):</strong> ${p.south || '-'}</div>
+                </div>
+              ` : ''}
+
+              ${appData.switches.showHighlights && p.highlights?.length ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.highlights.map(h => `<span class="bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${h}</span>`).join("")}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="pt-3 border-t flex flex-wrap gap-2 text-xs font-bold">
+              ${appData.switches.showMapBtn && p.mapUrl ? `
+                <a href="${p.mapUrl}" target="_blank" class="bg-blue-700 text-white px-3 py-2 rounded-xl"><i class="fa-solid fa-map mr-1"></i> Map</a>
+              ` : ''}
+              <button onclick="shareOneProp('${p.id}')" class="bg-amber-400 text-slate-950 px-3 py-2 rounded-xl font-extrabold"><i class="fa-solid fa-share-nodes mr-1"></i> Share</button>
+              <a href="https://wa.me/91${appData.phone}?text=${encodeURIComponent('Enquiry: ' + p.title + ' (' + p.price + ')')}" target="_blank" class="bg-[#25D366] text-white px-3.5 py-2 rounded-xl ml-auto"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      renderAdminProps();
+    }
+
+    async function shareOneProp(id) {
+      const p = appData.properties.find(x => x.id === id);
+      if (!p) return;
+      const link = `${window.location.origin}${window.location.pathname}?property=${encodeURIComponent(p.id)}`;
+      const txt = `🏡 *${p.title}*\n📍 ${p.location} (${p.area})\n💰 Price: ${p.price}\n📐 E: ${p.east} | W: ${p.west} | N: ${p.north} | S: ${p.south}\n🔗 ${link}`;
+      try {
+        const res = await fetch(p.image || appData.logoUrl || DEFAULT_LOGO);
+        const blob = await res.blob();
+        const file = new File([blob], `${p.id}.jpg`, { type: blob.type || "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: p.title, text: txt });
+          return;
+        }
+      } catch (e) {}
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // Calculator
+    function runCalc() {
+      const y = Number(document.getElementById("cYards").value) || 0;
+      const r = Number(document.getElementById("cRate").value) || 0;
+      const a = Number(document.getElementById("cAdv").value) || 0;
+      const pct = Number(document.getElementById("cRefPct").value) || 0;
+      const tot = y * r;
+      const bal = Math.max(tot - a, 0);
+      const ref = (tot * pct) / 100;
+      document.getElementById("outTotal").textContent = "₹" + tot.toLocaleString("en-IN");
+      document.getElementById("outBal").textContent = "₹" + bal.toLocaleString("en-IN");
+      document.getElementById("outRefInc").textContent = "₹" + Math.round(ref).toLocaleString("en-IN");
+    }
+
+    // Owner Docs & e-Signature
+    function attachOwnerFile() {
+      const label = document.getElementById("docNameInput").value.trim() || "Owner Document";
+      const file = document.getElementById("docFileInput").files[0];
+      if (!file) return alert("దయచేసి ఫైల్ ఎంచుకోండి.");
+      const reader = new FileReader();
+      reader.onload = () => {
+        appData.docs.unshift({ id: Date.now(), label, name: file.name, data: reader.result });
+        persistData();
+        renderDocsList();
+        document.getElementById("docNameInput").value = "";
+        document.getElementById("docFileInput").value = "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderDocsList() {
+      const box = document.getElementById("attachedDocsBox");
+      box.innerHTML = (appData.docs || []).map(d => `
+        <div class="flex items-center justify-between bg-slate-50 border p-2.5 rounded-xl">
+          <span><strong>${d.label}</strong> (${d.name})</span>
+          <a href="${d.data}" download="${d.name}" class="bg-blue-700 text-white px-2.5 py-1 rounded-lg font-bold">Open</a>
+        </div>
+      `).join("");
+    }
+
+    function initSignaturePad() {
+      const canvas = document.getElementById("eSignCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+      let drawing = false;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", end);
+
+      if (appData.signature) {
+        const prev = document.getElementById("savedSignPreview");
+        prev.src = appData.signature.img;
+        prev.classList.remove("hidden");
+        document.getElementById("eSignStatus").textContent = `Signed by ${appData.signature.name} (${appData.signature.role})`;
+      }
+    }
+
+    function clearSignaturePad() {
+      const canvas = document.getElementById("eSignCanvas");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function saveESignature() {
+      const name = document.getElementById("signerNameInput").value.trim() || "Authorized Signer";
+      const role = document.getElementById("signerRoleInput").value.trim() || "Verified";
+      const img = document.getElementById("eSignCanvas").toDataURL("image/png");
+      appData.signature = { name, role, img, time: new Date().toLocaleString() };
+      persistData();
+      const prev = document.getElementById("savedSignPreview");
+      prev.src = img;
+      prev.classList.remove("hidden");
+      document.getElementById("eSignStatus").textContent = `✅ Signed by ${name} (${role})`;
+    }
+
+    // Admin Controls & ON/OFF Switches
+    const SWITCH_ITEMS = [
+      ["topScroll", "Top Legal Scrolling Bar"],
       ["posterSlider", "5-Poster Slide Bar"],
-      ["howItWorks", "How App Works Box"],
+      ["howItWorks", "Buyers & Sellers Info Box"],
       ["propertyIcons", "Property Icons Row"],
+      ["showRefIncome", "Reference Income Badge"],
       ["showDirections", "4 Directions (E/W/N/S)"],
       ["showHighlights", "Nearby Highlights"],
       ["showMapBtn", "Google Map Button"],
-      ["showShareBtn", "Share Button"],
-      ["calculator", "Price Calculator"],
-      ["mouDocs", "MOU & 2% Terms"]
+      ["calculator", "Reference Income Calculator"],
+      ["mouDocs", "MOU, Docs & e-Signature"]
     ];
 
-    function renderSwitchboard() {
-      document.getElementById("onOffSwitchGrid").innerHTML = SWITCH_LABELS.map(([key, label]) => {
-        const isOn = !!state.switches[key];
+    function applySwitches() {
+      document.getElementById("scrollingTextContent").textContent = appData.scrollText;
+      document.getElementById("topScrollingBar").classList.toggle("hidden", !appData.switches.topScroll);
+      document.getElementById("posterSlideSection").classList.toggle("hidden", !appData.switches.posterSlider);
+      document.getElementById("howItWorksSection").classList.toggle("hidden", !appData.switches.howItWorks);
+      document.getElementById("propertiesIconsSection").classList.toggle("hidden", !appData.switches.propertyIcons);
+      document.getElementById("calculatorSection").classList.toggle("hidden", !appData.switches.calculator);
+      document.getElementById("mouSection").classList.toggle("hidden", !appData.switches.mouDocs);
+
+      document.getElementById("hdrLogoImg").src = appData.logoUrl || DEFAULT_LOGO;
+      document.getElementById("setPinInput").value = appData.pin;
+      document.getElementById("setLogoUrlInput").value = appData.logoUrl || "";
+      document.getElementById("setScrollInput").value = appData.scrollText;
+
+      document.getElementById("apanel-switches").innerHTML = SWITCH_ITEMS.map(([k, label]) => {
+        const on = !!appData.switches[k];
         return `
           <div class="flex items-center justify-between bg-slate-800 p-3 rounded-xl border border-slate-700">
             <span class="font-bold text-slate-200">${label}</span>
-            <button onclick="flipSwitch('${key}')" class="px-3.5 py-1 rounded-full font-extrabold text-xs ${isOn ? 'bg-emerald-500 text-slate-950' : 'bg-rose-600 text-white'}">
-              ${isOn ? 'ON' : 'OFF'}
+            <button onclick="toggleOneSwitch('${k}')" class="px-3.5 py-1 rounded-full font-extrabold ${on ? 'bg-emerald-500 text-slate-950' : 'bg-rose-600 text-white'}">
+              ${on ? 'ON' : 'OFF'}
             </button>
           </div>
         `;
       }).join("");
     }
 
-    function flipSwitch(key) {
-      state.switches[key] = !state.switches[key];
-      saveState();
-      applySettingsAndSwitches();
+    function toggleOneSwitch(k) {
+      appData.switches[k] = !appData.switches[k];
+      persistData();
+      applySwitches();
       renderProperties();
-      renderSwitchboard();
     }
 
-    function saveAdminQuickUpdates() {
-      const txt = document.getElementById("adminScrollTextInput").value.trim();
-      const newPin = document.getElementById("adminNewPinInput").value.trim();
-      if (txt) state.scrollText = txt;
-      if (newPin.length === 4) state.pin = newPin;
-      saveState();
-      applySettingsAndSwitches();
-      alert("Updated!");
+    function addNewProperty() {
+      const title = document.getElementById("npTitle").value.trim();
+      if (!title) return alert("ప్రాపర్టీ పేరు రాయండి.");
+      const commit = (imgData) => {
+        appData.properties.unshift({
+          id: "WRG-" + String(appData.properties.length + 1).padStart(3, "0"),
+          category: document.getElementById("npCategory").value,
+          title,
+          price: document.getElementById("npPrice").value.trim() || "₹0",
+          refIncome: document.getElementById("npRefIncome").value.trim() || "2% Standard",
+          area: document.getElementById("npArea").value.trim() || "100 Sq. Yards",
+          location: document.getElementById("npLocation").value.trim() || "Warangal",
+          east: document.getElementById("npEast").value.trim(),
+          west: document.getElementById("npWest").value.trim(),
+          north: document.getElementById("npNorth").value.trim(),
+          south: document.getElementById("npSouth").value.trim(),
+          highlights: document.getElementById("npHighlights").value.split(",").map(s => s.trim()).filter(Boolean),
+          mapUrl: document.getElementById("npMap").value.trim(),
+          image: imgData,
+          desc: document.getElementById("npDesc").value.trim()
+        });
+        persistData();
+        renderProperties();
+        alert("✅ Property Added!");
+      };
+      const file = document.getElementById("npImgFile").files[0];
+      if (file) {
+        const r = new FileReader();
+        r.onload = () => commit(r.result);
+        r.readAsDataURL(file);
+      } else {
+        commit(document.getElementById("npImgUrl").value.trim() || appData.logoUrl || DEFAULT_LOGO);
+      }
     }
 
-    window.addEventListener("DOMContentLoaded", init);
+    function deletePropById(id) {
+      appData.properties = appData.properties.filter(p => p.id !== id);
+      persistData();
+      renderProperties();
+    }
+
+    function renderAdminProps() {
+      const box = document.getElementById("adminManagedProps");
+      if (!box) return;
+      box.innerHTML = appData.properties.map(p => `
+        <div class="flex items-center justify-between bg-slate-900 p-2.5 rounded-xl border border-slate-700">
+          <div>
+            <p class="font-bold text-white">${p.title}</p>
+            <p class="text-slate-400">${p.price} • Ref: ${p.refIncome || '-'}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="shareOneProp('${p.id}')" class="bg-[#25D366] text-slate-950 font-bold px-2.5 py-1 rounded-lg">Share</button>
+            <button onclick="deletePropById('${p.id}')" class="bg-rose-600 text-white px-2.5 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBannersAdmin() {
+      document.getElementById("adminBannersForm").innerHTML = appData.banners.map((b, i) => `
+        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 space-y-1.5">
+          <p class="font-extrabold text-amber-300">Slide ${i + 1}</p>
+          <input id="sbT-${i}" value="${b.title}" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+          <input id="sbS-${i}" value="${b.sub}" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+          <input id="sbL-${i}" value="${b.link}" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+        </div>
+      `).join("");
+    }
+
+    function saveBannersFromAdmin() {
+      appData.banners = appData.banners.map((_, i) => ({
+        title: document.getElementById(`sbT-${i}`).value.trim(),
+        sub: document.getElementById(`sbS-${i}`).value.trim(),
+        link: document.getElementById(`sbL-${i}`).value.trim()
+      }));
+      persistData();
+      renderSlide();
+      alert("✅ 5 Slides Saved!");
+    }
+
+    function saveSecurityAndBrand() {
+      const p = document.getElementById("setPinInput").value.trim();
+      const s = document.getElementById("setScrollInput").value.trim();
+      const lUrl = document.getElementById("setLogoUrlInput").value.trim();
+      if (p.length === 4) appData.pin = p;
+      if (s) appData.scrollText = s;
+      const done = (logoVal) => {
+        if (logoVal) appData.logoUrl = logoVal;
+        persistData();
+        applySwitches();
+        alert("✅ PIN, Logo & Scroll Text Updated!");
+      };
+      const f = document.getElementById("setLogoFileInput").files[0];
+      if (f) {
+        const r = new FileReader();
+        r.onload = () => done(r.result);
+        r.readAsDataURL(f);
+      } else {
+        done(lUrl);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      injectDynamicManifest();
+      applySwitches();
+      renderSlide();
+      setInterval(() => {
+        if (appData.switches.posterSlider) {
+          slideIdx = (slideIdx + 1) % appData.banners.length;
+          renderSlide();
+        }
+      }, 3000);
+      renderProperties();
+      renderBannersAdmin();
+      renderDocsList();
+      runCalc();
+      initSignaturePad();
+    });
   </script>
 </body>
 </html>
