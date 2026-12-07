@@ -22,18 +22,18 @@
 
   <script>
     // =========================================================================
-    // ⚙️ ఇక్కడ మీ సెట్టింగ్స్, PIN, UPI ID మరియు రేట్లు సులభంగా మార్చుకోవచ్చు:
+    // ⚙️ మీ సెట్టింగ్స్, PIN, UPI ID మరియు రేట్లు:
     // =========================================================================
     const APP_CONFIG = {
       brandName: "Ai Raj Hub",
       tagline: "Digital Real Estate & Media • Property to Promotion",
       logoUrl: "https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261123-WA0021.jpg",
       siteBaseUrl: "https://tamilrajs89.github.io/-Ai-Raj-Hub-/",
-      adminMobile: "9876543210",   // <-- ఇక్కడ మీ 10 అంకెల మొబైల్ నంబర్ పెట్టండి
-      adminSecretPin: "1234",      // <-- ఇక్కడ మీ 4 అంకెల సీక్రెట్ PIN పెట్టుకోండి
-      upiId: "airajhub@ybl",       // <-- ఇక్కడ మీ అసలు UPI ID (PhonePe / GPay) పెట్టండి
+      adminMobile: "9700924018",
+      adminSecretPin: "1234",
+      upiId: "airajhub@ybl",
       payeeName: "Ai Raj Digital Studio",
-      whatsappNumber: "919876543210", // <-- మీ వాట్సాప్ నంబర్ (91 తో కలిపి)
+      whatsappNumber: "919700924018",
       pricing: {
         "ఖాళీ స్థలం (Open Plot)": 499,
         "ఇల్లు (Independent House)": 999,
@@ -61,15 +61,18 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== TOP NAVIGATION HEADER (Full-Width Website Style) ==================== -->
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
   <header class="royal-gradient text-white sticky top-0 z-40 shadow-lg border-b border-amber-400/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo & Brand -->
       <div class="flex items-center gap-3">
-        <img id="headerLogo" src="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261123-WA0021.jpg"
-             alt="Ai Raj Hub Logo"
-             onerror="this.src='https://placehold.co/120x120/082545/D4AF37?text=ARH'"
-             class="w-12 h-12 rounded-xl object-cover border-2 border-amber-400 shadow-md bg-white" />
+        <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-amber-400 shadow-md bg-amber-400 flex items-center justify-center text-slate-950 font-extrabold text-sm shrink-0">
+          <img id="headerLogo" src="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261123-WA0021.jpg"
+               alt="Ai Raj Hub"
+               onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               class="w-full h-full object-cover" />
+          <span class="w-full h-full flex items-center justify-center font-extrabold text-xs text-slate-950">ARH</span>
+        </div>
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-amber-300 flex items-center gap-1.5">
             Ai Raj Hub <span class="text-xs bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full font-bold">PRO</span>
@@ -78,7 +81,6 @@
         </div>
       </div>
 
-      <!-- Separate Navigation Tabs (No Clutter) -->
       <nav class="flex items-center gap-1.5 sm:gap-2 bg-white/10 p-1 rounded-xl">
         <button onclick="switchTab('properties')" id="tab-properties"
                 class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 transition">
@@ -98,7 +100,6 @@
         </button>
       </nav>
 
-      <!-- Admin Switch / Share Storefront -->
       <div class="flex items-center gap-2">
         <button onclick="shareBrandStore()"
                 class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition">
@@ -112,7 +113,7 @@
     </div>
   </header>
 
-  <!-- ==================== ADMIN STUDIO PANEL (Hidden from Customers) ==================== -->
+  <!-- ==================== ADMIN STUDIO PANEL ==================== -->
   <section id="adminDashboard" class="hidden bg-slate-900 text-white border-b-4 border-amber-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-700">
@@ -133,7 +134,6 @@
         </div>
       </div>
 
-      <!-- Quick Add Property Form for Admin -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
         <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700">
           <h3 class="font-bold text-amber-300 mb-3"><i class="fa-solid fa-circle-plus mr-1"></i> కొత్త ప్రాపర్టీ యాడ్ చేయండి</h3>
@@ -160,7 +160,6 @@
           </div>
         </div>
 
-        <!-- Easy Top / Featured Toggle Manager -->
         <div class="lg:col-span-2 bg-slate-800 p-5 rounded-2xl border border-slate-700">
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-bold text-amber-300"><i class="fa-solid fa-crown mr-1"></i> Top / Featured ప్రాపర్టీల నియంత్రణ (ఒక్క క్లిక్ ఆన్/ఆఫ్)</h3>
@@ -175,9 +174,8 @@
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- SECTION 1: PROPERTIES LISTING (ZyadaShop Wide Grid Style) -->
+    <!-- SECTION 1: PROPERTIES LISTING -->
     <section id="section-properties" class="space-y-6">
-      <!-- Hero Banner -->
       <div class="royal-gradient rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold px-3 py-1 rounded-full">
@@ -200,7 +198,6 @@
         </div>
       </div>
 
-      <!-- Filter Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
         <div class="flex flex-wrap gap-1.5" id="categoryFilters">
           <button onclick="filterProperties('ALL')" class="filter-btn bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg">అన్నీ (All)</button>
@@ -214,12 +211,10 @@
         <input id="searchBox" oninput="renderProperties()" type="text" placeholder="లొకేషన్ లేదా పేరు వెతకండి..." class="px-3.5 py-1.5 text-sm border border-slate-300 rounded-xl w-full sm:w-64 focus:outline-none focus:border-blue-600" />
       </div>
 
-      <!-- Top / Featured Section Header -->
       <div id="featuredBanner" class="flex items-center gap-2 text-amber-700 font-extrabold text-base">
         <i class="fa-solid fa-crown text-amber-500"></i> Top Featured & Verified Properties
       </div>
 
-      <!-- Full-Width Responsive Property Cards Grid -->
       <div id="propertyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
@@ -239,7 +234,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">మీ వాట్సాప్ మొబైల్ నంబర్ *</label>
-            <input id="custPhone" type="tel" placeholder="10 అంకెల మొబైల్ నంబర్" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input id="custPhone" type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="10 అంకెల మొబైల్ నంబర్" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">ప్రాపర్టీ రకం ఎంచుకోండి (Property Category) *</label>
@@ -266,7 +261,6 @@
           </div>
         </div>
 
-        <!-- Dynamic Amount & One-Tap PhonePe / GPay Box -->
         <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -279,7 +273,6 @@
             </div>
           </div>
 
-          <!-- Direct UPI Intent Button (Opens PhonePe / GPay / Paytm directly on mobile) -->
           <a id="directUpiPayBtn" href="#" onclick="return handleDirectUpiPay(event)"
              class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 px-5 rounded-xl text-base shadow-lg flex items-center justify-center gap-2.5 transition">
             <i class="fa-solid fa-bolt text-lg"></i>
@@ -303,7 +296,7 @@
         <p class="text-sm text-slate-600">మీకు నచ్చిన ప్రాపర్టీని నేరుగా చూడటానికి మీ తేదీ మరియు సమయాన్ని బుక్ చేసుకోండి.</p>
         <div class="space-y-3">
           <input id="visitName" type="text" placeholder="మీ పేరు" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <input id="visitPhone" type="tel" placeholder="మీ మొబైల్ నంబర్" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="visitPhone" type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="మీ మొబైల్ నంబర్" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
           <input id="visitProp" type="text" placeholder="ఏ ప్రాపర్టీ చూడాలనుకుంటున్నారు?" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
           <input id="visitDate" type="date" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
           <button onclick="bookSiteVisit()" class="w-full royal-gradient text-white font-bold py-3 rounded-xl text-sm shadow">
@@ -331,7 +324,7 @@
 
   </main>
 
-  <!-- ==================== 3-LAYER ADMIN SECURITY MODAL (Mobile -> OTP -> Secret PIN) ==================== -->
+  <!-- ==================== 3-LAYER ADMIN SECURITY MODAL ==================== -->
   <div id="adminModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
@@ -339,24 +332,30 @@
         <button onclick="closeAdminGate()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
       </div>
 
-      <!-- Step 1: Mobile -->
       <div id="authStep1" class="space-y-3">
         <p class="text-xs text-slate-600">దశ 1/3: మీ అడ్మిన్ మొబైల్ నంబర్ ఎంటర్ చేయండి</p>
-        <input id="loginMobileInput" type="tel" maxlength="10" placeholder="10 అంకెల అడ్మిన్ మొబైల్ నంబర్" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+        <input id="loginMobileInput" type="text" inputmode="numeric" pattern="[0-9]*"
+               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+               placeholder="10 అంకెల అడ్మిన్ మొబైల్ నంబర్"
+               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
         <button onclick="verifyStep1Mobile()" class="w-full royal-gradient text-white font-bold py-2.5 rounded-xl text-sm">OTP పంపండి (Send OTP)</button>
       </div>
 
-      <!-- Step 2: OTP -->
       <div id="authStep2" class="hidden space-y-3">
         <p class="text-xs text-emerald-700 font-bold" id="otpSentBanner">మీ మొబైల్‌కు OTP పంపబడింది!</p>
-        <input id="loginOtpInput" type="number" placeholder="4-అంకెల OTP ఎంటర్ చేయండి" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center" />
+        <input id="loginOtpInput" type="text" inputmode="numeric" pattern="[0-9]*"
+               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)"
+               placeholder="4-అంకెల OTP ఎంటర్ చేయండి"
+               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center" />
         <button onclick="verifyStep2Otp()" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm">OTP వెరిఫై చేయండి</button>
       </div>
 
-      <!-- Step 3: 4-Digit Secret PIN -->
       <div id="authStep3" class="hidden space-y-3">
         <p class="text-xs text-amber-700 font-bold">దశ 3/3: మీ 4-అంకెల సీక్రెట్ PIN నంబర్ ఎంటర్ చేయండి</p>
-        <input id="loginPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-500 text-lg font-extrabold tracking-[0.5em] text-center" />
+        <input id="loginPinInput" type="password" inputmode="numeric" pattern="[0-9]*"
+               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)"
+               placeholder="••••"
+               class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-500 text-lg font-extrabold tracking-[0.5em] text-center" />
         <button onclick="verifyStep3Pin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-sm">
           <i class="fa-solid fa-unlock mr-1"></i> Admin Studio ఓపెన్ చేయండి
         </button>
@@ -376,7 +375,6 @@
 
   <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
-    // Default Sample Properties (Admin can add/toggle Top Featured anytime)
     const DEFAULT_PROPERTIES = [
       {
         id: "prop-101",
@@ -412,18 +410,23 @@
     let generatedOtp = "";
     let isAdminLoggedIn = false;
 
-    // On Load: Enforce Clean Customer Mode (No Admin Flash!)
+    function openExternalDirect(url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
-      const mode = params.get("mode");
       const sharedPropId = params.get("prop");
 
-      // Never show admin panel automatically on customer links
       document.getElementById("adminDashboard").classList.add("hidden");
       updateCalculatedFee();
       renderProperties();
 
-      // If opened via specific property link, scroll/highlight it
       if (sharedPropId) {
         const target = document.getElementById(sharedPropId);
         if (target) {
@@ -433,7 +436,6 @@
       }
     });
 
-    // Switch Top Tabs cleanly
     function switchTab(tabName) {
       ["properties", "listProperty", "siteVisit", "mou"].forEach(t => {
         document.getElementById("section-" + t).classList.add("hidden");
@@ -447,13 +449,11 @@
       activeBtn.classList.remove("text-white");
     }
 
-    // Filter Properties
     function filterProperties(cat) {
       activeCategory = cat;
       renderProperties();
     }
 
-    // Render Properties (Featured/Top first!)
     function renderProperties() {
       const grid = document.getElementById("propertyGrid");
       const query = (document.getElementById("searchBox").value || "").toLowerCase();
@@ -466,10 +466,14 @@
       grid.innerHTML = sorted.map(p => `
         <article id="${p.id}" class="bg-white rounded-2xl overflow-hidden shadow-md border ${p.featured ? 'border-amber-400 ring-2 ring-amber-300/50' : 'border-slate-200'} flex flex-col justify-between transition hover:shadow-xl">
           <div>
-            <div class="relative h-56 bg-slate-100">
+            <div class="relative h-56 bg-amber-50 flex items-center justify-center overflow-hidden">
               <img src="${p.image}" alt="${p.title}"
-                   onerror="this.src='https://placehold.co/600x400/082545/D4AF37?text=Ai+Raj+Hub+Property'"
+                   onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                    class="w-full h-full object-cover" />
+              <div class="hidden w-full h-full items-center justify-center bg-slate-100 text-slate-700 font-bold text-sm">
+                <i class="fa-solid fa-image mr-2 text-amber-500"></i> ${p.type}
+              </div>
               ${p.featured ? `<span class="absolute top-3 left-3 gold-badge text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow"><i class="fa-solid fa-crown mr-1"></i> TOP FEATURED</span>` : ''}
               <span class="absolute bottom-3 left-3 bg-slate-900/85 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg">${p.type}</span>
             </div>
@@ -493,7 +497,6 @@
       renderAdminPropertyList();
     }
 
-    // ==================== SHARING: LOGO + MATTER + LINK & POSTER + LINK ====================
     async function shareBrandStore() {
       const shareUrl = `${APP_CONFIG.siteBaseUrl}?mode=customer`;
       const shareText = `✨ *${APP_CONFIG.brandName}* — ${APP_CONFIG.tagline}\n\n✅ TS & AP లో 100% వెరిఫైడ్ ప్రాపర్టీలు (ప్లాట్లు, ఇళ్లు, అపార్ట్‌మెంట్లు, వెంచర్లు & పొలాలు)\n👇 ఇప్పుడే చూడండి:\n${shareUrl}`;
@@ -508,7 +511,7 @@
         }
       } catch (e) {}
 
-      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+      openExternalDirect(`https://wa.me/?text=${encodeURIComponent(shareText)}`);
     }
 
     async function sharePropertyPoster(propId) {
@@ -518,7 +521,6 @@
       const propLink = `${APP_CONFIG.siteBaseUrl}?mode=customer&prop=${prop.id}`;
       const caption = `🏡 *${prop.title}*\n📍 లొకేషన్: ${prop.location}\n💰 ధర: ${prop.price}\n🏷️ రకం: ${prop.type}\n\n🔗 పూర్తి వివరాలు & ఫోటోల కోసం ఇక్కడ క్లిక్ చేయండి:\n${propLink}`;
 
-      // Try Native Image File + Text + Link Share (ZyadaShop style)
       try {
         const response = await fetch(prop.image);
         const blob = await response.blob();
@@ -533,14 +535,13 @@
         }
       } catch (err) {}
 
-      // Fallback: Open WhatsApp with direct poster link + matter
-      window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank");
+      openExternalDirect(`https://wa.me/?text=${encodeURIComponent(caption)}`);
     }
 
     function inquireProperty(propId) {
       const prop = properties.find(p => p.id === propId);
       const msg = `నమస్తే Ai Raj Hub! నాకు ఈ ప్రాపర్టీ వివరాలు కావాలి:\n🏡 ${prop.title}\n📍 ${prop.location}\n💰 ${prop.price}`;
-      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      openExternalDirect(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`);
     }
 
     function copyCustomerLink() {
@@ -549,7 +550,6 @@
       alert("కస్టమర్ లింక్ కాపీ అయింది:\n" + cleanUrl);
     }
 
-    // ==================== DYNAMIC PROPERTY FEE & DIRECT PHONEPE / GPAY PAYMENT ====================
     function updateCalculatedFee() {
       const selectedType = document.getElementById("custPropType").value;
       const amount = APP_CONFIG.pricing[selectedType] || 499;
@@ -570,7 +570,6 @@
         alert("దయచేసి ముందుగా మీ పేరు మరియు 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి!");
         return false;
       }
-      // Allows native upi://pay link to launch PhonePe / Google Pay / Paytm directly
       return true;
     }
 
@@ -583,30 +582,31 @@
       const amount = APP_CONFIG.pricing[type] || 499;
 
       const msg = `✅ *కొత్త ప్రాపర్టీ ప్రమోషన్ వివరాలు*\n👤 పేరు: ${name}\n📞 ఫోన్: ${phone}\n🏷️ రకం: ${type}\n📍 లొకేషన్: ${loc}\n📐 వివరాలు/ధర: ${sizePrice}\n💳 చెల్లించిన ఫీజు: ₹${amount}`;
-      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      openExternalDirect(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`);
     }
 
-    // ==================== SITE VISIT & MOU WHATSAPP ====================
     function bookSiteVisit() {
       const name = document.getElementById("visitName").value.trim();
       const phone = document.getElementById("visitPhone").value.trim();
       const prop = document.getElementById("visitProp").value.trim();
       const date = document.getElementById("visitDate").value;
       const msg = `📅 *Site Visit Booking*\n👤 పేరు: ${name}\n📞 ఫోన్: ${phone}\n🏡 ప్రాపర్టీ: ${prop}\n🗓️ తేదీ: ${date}`;
-      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      openExternalDirect(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`);
     }
 
     function requestMouWhatsapp() {
       const msg = `నమస్తే Ai Raj Hub! నా ప్రాపర్టీ / వెంచర్ కోసం Digital MOU & Promotion వివరాలు కావాలి.`;
-      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      openExternalDirect(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`);
     }
 
-    // ==================== 3-LAYER ADMIN SECURITY (Mobile -> OTP -> 4-Digit Secret PIN) ====================
     function openAdminGate() {
       if (isAdminLoggedIn) {
         document.getElementById("adminDashboard").classList.toggle("hidden");
         return;
       }
+      document.getElementById("loginMobileInput").value = "";
+      document.getElementById("loginOtpInput").value = "";
+      document.getElementById("loginPinInput").value = "";
       document.getElementById("adminModal").classList.remove("hidden");
       document.getElementById("authStep1").classList.remove("hidden");
       document.getElementById("authStep2").classList.add("hidden");
@@ -632,7 +632,7 @@
       }
       document.getElementById("authErrorMsg").classList.add("hidden");
       generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById("otpSentBanner").textContent = `✅ OTP పంపబడింది! (టెస్ట్ OTP: ${generatedOtp})`;
+      document.getElementById("otpSentBanner").textContent = `✅ OTP పంపబడింది! (OTP: ${generatedOtp})`;
       document.getElementById("authStep1").classList.add("hidden");
       document.getElementById("authStep2").classList.remove("hidden");
     }
@@ -664,7 +664,6 @@
       document.getElementById("adminDashboard").classList.add("hidden");
     }
 
-    // ==================== ADMIN PROPERTY & TOP FEATURED MANAGER ====================
     function addNewProperty() {
       const title = document.getElementById("admPropTitle").value.trim();
       const type = document.getElementById("admPropType").value;
