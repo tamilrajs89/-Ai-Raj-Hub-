@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ai Raj Hub — Digital Real Estate Partner: Property to Promotion</title>
-  <link rel="icon" type="image/jpeg" href="IMG-20261125-WA0021.jpg" />
-  <link rel="apple-touch-icon" href="IMG-20261125-WA0021.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261125-WA0021.jpg" />
+  <link rel="apple-touch-icon" href="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261125-WA0021.jpg" />
   <meta property="og:title" content="Ai Raj Hub — Digital Real Estate Partner" />
   <meta property="og:description" content="వరంగల్ & హన్మకొండలో వెరిఫైడ్ ఓపెన్ ప్లాట్లు, ఇళ్ళు & వ్యవసాయ భూములు. Property to Promotion." />
-  <meta property="og:image" content="IMG-20261125-WA0021.jpg" />
+  <meta property="og:image" content="https://tamilrajs89.github.io/-Ai-Raj-Hub-/IMG-20261125-WA0021.jpg" />
   <meta name="theme-color" content="#0f172a" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root { --navy:#0f172a; --gold:#eab308; --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#64748b; --green:#16a34a; --red:#dc2626; --blue:#2563eb; --border:#e2e8f0; }
     * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Telugu', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -44,6 +46,7 @@
     .tab-btn.active { color: var(--navy); }
     .tab-btn span.ico { font-size: 20px; line-height: 1; }
     #sigPad { width: 100%; height: 120px; border: 2px dashed #94a3b8; border-radius: 10px; background: #fff; touch-action: none; }
+    .prop-highlight { border: 2.5px solid #eab308 !important; box-shadow: 0 0 18px rgba(234,179,8,0.45) !important; }
   </style>
 </head>
 <body>
@@ -52,7 +55,7 @@
   <header style="position:sticky; top:0; z-index:100; background:var(--navy); color:#fff; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
     <div style="display:flex; align-items:center; gap:10px;">
       <div id="adminLogoTrigger" style="width:46px; height:46px; border-radius:10px; overflow:hidden; border:2px solid var(--gold); cursor:pointer; user-select:none; background:#0f172a; flex-shrink:0;">
-        <img src="IMG-20261125-WA0021.jpg" alt="Ai Raj Hub" style="width:100%; height:100%; object-fit:cover;" onerror="this.outerHTML='<div style=\'width:100%;height:100%;background:#eab308;color:#0f172a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;\'>AR</div>'" />
+        <img src="IMG-20261125-WA0021.jpg" alt="Ai Raj Hub" style="width:100%; height:100%; object-fit:cover;" />
       </div>
       <div>
         <div style="font-weight:800; font-size:17px; line-height:1.1;">Ai Raj Hub</div>
@@ -236,7 +239,7 @@
     </div>
   </div>
 
-  <!-- Referral Share Poster Preview Modal (Canvas) -->
+  <!-- Referral Share Poster Preview Modal (Canvas with Official Logo) -->
   <div id="refPosterModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -252,34 +255,50 @@
     </div>
   </div>
 
-  <!-- Digital Marketing Services Modal -->
+  <!-- Digital Marketing Services Modal (Overview + Explainer Video + Razorpay) -->
   <div id="servicesModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:16px; font-weight:800;">💼 Ai Raj Digital Studio సర్వీసులు</h3>
+        <h3 style="margin:0; font-size:16px; font-weight:800;">💼 Ai Raj Hub సర్వీసులు</h3>
         <button onclick="closeModal('servicesModal')" class="btn" style="background:#f1f5f9; color:#334155; padding:6px 10px;">✕</button>
       </div>
+
+      <!-- Optional Service Explainer Video -->
+      <div id="serviceVideoBox" style="display:none; width:100%; height:190px; border-radius:12px; overflow:hidden; margin-bottom:12px; background:#0f172a;">
+        <iframe id="serviceVideoFrame" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
+      </div>
+
+      <!-- Brief Overview of All 5 Services -->
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:12px; color:#1e3a8a; line-height:1.5;">
+        <div style="font-weight:800; margin-bottom:4px;">మా వెబ్‌సైట్‌లో మీ ప్రాపర్టీ పెడితే లభించే సర్వీసులు:</div>
+        1️⃣ వెరిఫైడ్ లిస్టింగ్ & 5-పాయింట్ లీగల్ చెక్ (ఉచితం)<br>
+        2️⃣ Safe AI డాక్యుమెంట్ రీడింగ్ (ప్రైవసీ రక్షణతో)<br>
+        3️⃣ ప్రమోషనల్ పోస్టర్లు & వీడియో Reels ఎడిటింగ్<br>
+        4️⃣ Facebook & Instagram (Meta Ads) లోకల్ ప్రమోషన్<br>
+        5️⃣ పార్టనర్ రిఫరల్ నెట్‌వర్క్ (వేగంగా అమ్మకానికి)
+      </div>
+
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <div style="font-weight:800; font-size:13.5px;">🎨🎬 Poster & Video</div>
             <div style="font-size:11.5px; color:var(--muted);">ప్రాపర్టీ ప్రమోషనల్ పోస్టర్ & వీడియో/Reels ఎడిటింగ్</div>
           </div>
-          <button onclick="bookService('Poster & Video', '₹999/-')" class="btn btn-gold" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- బుక్</button>
+          <button onclick="payWithRazorpay('Poster & Video', 999)" class="btn btn-gold" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- Pay</button>
         </div>
         <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <div style="font-weight:800; font-size:13.5px;">📢 Meta Ads (One Week)</div>
             <div style="font-size:11.5px; color:var(--muted);">Facebook & Instagram లోకల్ టార్గెటెడ్ యాడ్స్ (7 రోజులు)</div>
           </div>
-          <button onclick="bookService('Meta Ads (One Week)', '₹999/-')" class="btn btn-blue" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- బుక్</button>
+          <button onclick="payWithRazorpay('Meta Ads (One Week)', 999)" class="btn btn-blue" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- Pay</button>
         </div>
         <div style="background:#fefce8; border:1px solid #fde047; border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <div style="font-weight:800; font-size:13.5px;">🚀 కంప్లీట్ కాంబో (Poster + Video + Meta Ads)</div>
             <div style="font-size:11.5px; color:#854d0e;">Property to Promotion — ఒకేసారి పూర్తి ప్రమోషన్</div>
           </div>
-          <button onclick="bookService('Poster + Video + Meta Ads (1 Week)', '₹1,998/-')" class="btn btn-primary" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹1,998/- బుక్</button>
+          <button onclick="payWithRazorpay('Poster + Video + Meta Ads (1 Week)', 1998)" class="btn btn-primary" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹1,998/- Pay</button>
         </div>
       </div>
     </div>
@@ -292,19 +311,34 @@
         <h3 style="margin:0; font-size:16px; font-weight:800;">⚙️ Admin Control (PIN: 1988)</h3>
         <button onclick="closeModal('adminModal')" class="btn" style="background:#fee2e2; color:var(--red); padding:6px 10px;">✕ Close</button>
       </div>
+      <!-- Razorpay Key -->
+      <div style="background:#dcfce7; border:1px solid #86efac; border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">💳 Razorpay Payment Gateway Key</div>
+        <input type="text" id="cfgRazorpayKey" class="form-control" placeholder="rzp_live_... లేదా rzp_test_..." style="margin-bottom:6px;" />
+        <button onclick="saveRazorpayKey()" class="btn btn-green" style="width:100%;">💾 Save Razorpay Key</button>
+      </div>
+      <!-- Service Explainer Video -->
+      <div style="background:#f3e8ff; border:1px solid #d8b4fe; border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">🎬 సర్వీసుల వివరణ వీడియో (YouTube Link)</div>
+        <input type="url" id="cfgServiceVideo" class="form-control" placeholder="https://youtu.be/..." style="margin-bottom:6px;" />
+        <button onclick="saveServiceVideo()" class="btn btn-primary" style="width:100%;">💾 Save Service Video</button>
+      </div>
+      <!-- Ticker -->
       <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:12px; margin-bottom:12px;">
         <div style="font-weight:800; font-size:13px; margin-bottom:6px;">📢 స్క్రోలింగ్ న్యూస్ మ్యాటర్ (Edit Ticker)</div>
         <textarea id="cfgTickerText" class="form-control" rows="3" style="margin-bottom:6px;"></textarea>
         <button onclick="saveTickerText()" class="btn btn-blue" style="width:100%;">💾 స్క్రోలింగ్ మ్యాటర్ సేవ్ చేయండి</button>
       </div>
+      <!-- Firebase -->
       <div style="background:#fefce8; border:1px solid #fde047; border-radius:12px; padding:12px; margin-bottom:12px;">
-        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">🔥 1. Firebase Live Sync</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">🔥 Firebase Live Sync</div>
         <input type="text" id="cfgFirebaseKey" class="form-control" placeholder="Firebase API Key" style="margin-bottom:6px;" />
         <input type="text" id="cfgFirebaseProject" class="form-control" placeholder="ai-raj-hub" style="margin-bottom:6px;" />
         <button onclick="saveFirebaseConfig()" class="btn btn-primary" style="width:100%;">🔥 Save & Connect Firebase</button>
       </div>
+      <!-- Gemini -->
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:12px; margin-bottom:12px;">
-        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">🤖 2. Gemini AI Key</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">🤖 Gemini AI Key</div>
         <input type="password" id="cfgGeminiKey" class="form-control" placeholder="కొత్త Gemini API Key" style="margin-bottom:6px;" />
         <button onclick="saveGeminiKey()" class="btn btn-gold" style="width:100%;">💾 Save Gemini AI Key</button>
       </div>
@@ -314,19 +348,58 @@
   </div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
     let db = null;
     const ADMIN_PHONE = "9700924018";
     const ADMIN_PIN = "1988";
     const BHUBHARATI_URL = "https://bhubharati.telangana.gov.in/";
     const DEFAULT_TICKER = "Ai Raj Hub — Digital Real Estate Partner: Property to Promotion  •  వరంగల్ & హన్మకొండలో వెరిఫైడ్ ఓపెన్ ప్లాట్లు, ఇళ్ళు & వ్యవసాయ భూములు.  •  ✅ 5-పాయింట్ లీగల్ చెక్ | 🌐 భూభారతి రెడీ | 🎬 పోస్టర్ & వీడియో ₹999/- | 📢 Meta Ads (1 Week) ₹999/-  •  🎁 పార్టనర్‌గా చేరండి: మీరు రిఫర్ చేసిన ప్రతి డీల్‌పై మా 2% కమీషన్‌లో 10% రివార్డ్ పొందండి!";
 
-    // Silent Background Referral Tracking (NOT displayed on home screen)
+    // Silent Background Referral Tracking + Direct Property Highlight
     const qs = new URLSearchParams(location.search);
     if (qs.get("ref")) localStorage.setItem("active_ref_id", qs.get("ref"));
     const activeRef = localStorage.getItem("active_ref_id") || "";
+    const targetPropId = qs.get("prop") || "";
 
     function loadTicker() { document.getElementById("newsTickerText").textContent = localStorage.getItem("cfg_ticker_text") || DEFAULT_TICKER; }
     function saveTickerText() { localStorage.setItem("cfg_ticker_text", document.getElementById("cfgTickerText").value.trim() || DEFAULT_TICKER); loadTicker(); alert("స్క్రోలింగ్ మ్యాటర్ అప్‌డేట్ అయింది!"); }
+
+    function toEmbedUrl(url) { if (!url) return ""; const m = url.match(/(?:youtu\.be\/|v=|shorts\/)([a-zA-Z0-9_-]{11})/); return m ? `https://www.youtube.com/embed/${m[1]}` : ""; }
+    function loadServiceVideo() {
+      const embed = toEmbedUrl(localStorage.getItem("cfg_service_video") || "");
+      const box = document.getElementById("serviceVideoBox");
+      if (embed) { document.getElementById("serviceVideoFrame").src = embed; box.style.display = "block"; }
+      else { box.style.display = "none"; }
+    }
+    function saveServiceVideo() { localStorage.setItem("cfg_service_video", document.getElementById("cfgServiceVideo").value.trim()); loadServiceVideo(); alert("సర్వీసుల వీడియో సేవ్ అయింది!"); }
+    function saveRazorpayKey() { localStorage.setItem("cfg_rzp_key", document.getElementById("cfgRazorpayKey").value.trim()); alert("Razorpay Key సేవ్ అయింది!"); }
+
+    function payWithRazorpay(serviceName, amountInRupees) {
+      const rzpKey = localStorage.getItem("cfg_rzp_key") || "";
+      if (!rzpKey) {
+        const msg = `💼 *Ai Raj Digital Studio సర్వీస్ బుకింగ్*\n\nసర్వీస్: ${serviceName}\nఅమౌంట్: ₹${amountInRupees}/-\n\nదయచేసి పేమెంట్ వివరాలు పంపండి.`;
+        window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+        return;
+      }
+      const options = {
+        key: rzpKey,
+        amount: amountInRupees * 100,
+        currency: "INR",
+        name: "Ai Raj Hub",
+        description: serviceName,
+        image: "IMG-20261125-WA0021.jpg",
+        handler: function (response) {
+          const msg = `✅ *Razorpay పేమెంట్ సక్సెస్!*\n\nసర్వీస్: ${serviceName}\nఅమౌంట్: ₹${amountInRupees}/-\nPayment ID: ${response.razorpay_payment_id}`;
+          window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+        },
+        theme: { color: "#0f172a" }
+      };
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
 
     const banners = [
       { img: "IMG-20261125-WA0021.jpg", url: "javascript:openModal('servicesModal')" },
@@ -353,7 +426,6 @@
       s.scrollTo({ left: bannerIdx * (s.clientWidth + 10), behavior: "smooth" });
     }, 3000);
 
-    // Calculate Partner 10% Reward on 2% Commission
     function calcPartnerReward(priceStr) {
       if (!priceStr) return "";
       const s = String(priceStr).toLowerCase().replace(/,/g, "");
@@ -367,7 +439,6 @@
       return partnerReward > 0 ? "₹" + partnerReward.toLocaleString("en-IN") : "";
     }
 
-    // e-Signature Canvas
     const canvas = document.getElementById("sigPad"), ctx = canvas.getContext("2d");
     let drawing = false, hasSigned = false;
     function getPos(e) { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (canvas.width / r.width), y: (t.clientY - r.top) * (canvas.height / r.height) }; }
@@ -376,7 +447,6 @@
     ["mouseup","mouseleave","touchend"].forEach(ev => canvas.addEventListener(ev, () => drawing = false));
     function clearSig() { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSigned = false; }
 
-    // Natural Telugu Voice Read Aloud + Stop Toggle
     let speakingId = null;
     function toggleSpeak(id, btn) {
       if (!("speechSynthesis" in window)) return alert("వాయిస్ రీడర్ సపోర్ట్ లేదు.");
@@ -433,8 +503,6 @@
       }
     }
 
-    function toEmbedUrl(url) { if (!url) return ""; const m = url.match(/(?:youtu\.be\/|v=|shorts\/)([a-zA-Z0-9_-]{11})/); return m ? `https://www.youtube.com/embed/${m[1]}` : ""; }
-
     function renderProperties() {
       document.getElementById("propCount").textContent = `${properties.length} Properties`;
       document.getElementById("propertyList").innerHTML = properties.map(p => {
@@ -442,13 +510,14 @@
         const imgs = p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
         const yt = toEmbedUrl(p.youtube);
         const reward = calcPartnerReward(p.price);
+        const isTarget = targetPropId && p.id === targetPropId;
         const mediaHtml = (imgs.length || yt)
           ? `<div class="slider no-scrollbar" style="border-radius:12px 12px 0 0;">` +
             imgs.map(img => `<div class="media-box"><img src="${img}" alt="${p.title}" /></div>`).join("") +
             (yt ? `<div class="media-box"><iframe src="${yt}" allowfullscreen></iframe></div>` : "") + `</div>`
           : `<div class="media-box" style="height:110px; display:flex; align-items:center; justify-content:center; color:#fde047; font-weight:800;">🏡 ${p.location || "Warangal"}</div>`;
         return `
-          <div style="background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.06); border:1px solid var(--border);">
+          <div id="prop-${p.id}" class="${isTarget ? 'prop-highlight' : ''}" style="background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.06); border:1px solid var(--border);">
             ${mediaHtml}
             <div style="padding:14px;">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -474,11 +543,18 @@
               </div>
               <button onclick="openVisitModal('${p.id}','${p.title.replace(/'/g,"")}')" class="btn btn-gold" style="width:100%;">📅 సైట్ విజిట్ బుక్ చేయండి</button>
               <button onclick="referThisProperty('${p.id}')" class="btn" style="width:100%; margin-top:6px; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd;">
-                🎁 ఈ ప్రాపర్టీ రిఫర్ ${reward ? `(${reward} రివార్డ్)` : `(10% రివార్డ్)`}
+                🎁 ఈ ప్రాపర్టీ రిఫర్ ${reward ? `(కమీషన్: ${reward})` : `(10% రివార్డ్)`}
               </button>
             </div>
           </div>`;
       }).join("");
+
+      if (targetPropId) {
+        setTimeout(() => {
+          const el = document.getElementById("prop-" + targetPropId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 400);
+      }
 
       const adminList = document.getElementById("adminPropList");
       if (adminList) {
@@ -502,14 +578,9 @@
     }
 
     function sendToOwner(id) {
-      const p = properties.find(x => x.id === id);
-      if (!p) return;
+      const p = properties.find(x => x.id === id); if (!p) return;
       let ownerPh = (p.ownerPhone || "").replace(/\D/g, "");
-      if (!ownerPh) {
-        ownerPh = prompt("ఈ ప్రాపర్టీకి ఓనర్ నంబర్ సేవ్ చేయలేదు. ఇప్పుడు ఎంటర్ చేయండి:", "");
-        if (!ownerPh) return;
-        ownerPh = ownerPh.replace(/\D/g, "");
-      }
+      if (!ownerPh) { ownerPh = prompt("ఈ ప్రాపర్టీకి ఓనర్ నంబర్ సేవ్ చేయలేదు. ఇప్పుడు ఎంటర్ చేయండి:", ""); if (!ownerPh) return; ownerPh = ownerPh.replace(/\D/g, ""); }
       const v = JSON.parse(localStorage.getItem("last_visit_" + p.id) || "null");
       const fullPh = ownerPh.length === 10 ? "91" + ownerPh : ownerPh;
       const dateTimeLine = (v && v.date) ? `\n📅 విజిట్ తేదీ: ${v.date}\n⏰ సమయం: ${v.time || "సమయం చర్చనీయాంశం"}` : "";
@@ -517,7 +588,7 @@
       window.open(`https://wa.me/${fullPh}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); if (id === "refModal") updateRefCard(); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); if (id === "refModal") updateRefCard(); if (id === "servicesModal") loadServiceVideo(); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function openSellModal() { document.getElementById("editPropId").value = ""; document.getElementById("propOwnerPhone").value = ""; clearSig(); openModal("sellModal"); }
     function openVisitModal(id, title) { document.getElementById("visitPropId").value = id; document.getElementById("visitPropTitle").value = title; openModal("visitModal"); }
@@ -531,8 +602,7 @@
       const refLine = activeRef ? `\n🎁 రిఫరల్ ID: ${activeRef}` : "";
       const msg = `📅 *సైట్ విజిట్ బుకింగ్*\n🏡 ప్రాపర్టీ: ${title}\n👤 పేరు: ${document.getElementById("visitName").value}\n📞 ఫోన్: ${document.getElementById("visitPhone").value}\n🗓️ తేదీ: ${vDate}\n⏰ సమయం: ${vTime}${refLine}`;
       window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-      renderProperties();
-      closeModal("visitModal");
+      renderProperties(); closeModal("visitModal");
     }
 
     function referThisProperty(propId) {
@@ -542,7 +612,7 @@
       localStorage.setItem("my_ref_phone", myPhone.trim());
       const reward = calcPartnerReward(p.price);
       const link = `${location.origin}${location.pathname}?ref=${myPhone.trim()}&prop=${p.id}`;
-      const msg = `🎁 *Ai Raj Hub — రిఫరల్ ప్రాపర్టీ*\n\n🏡 *ప్రాపర్టీ:* ${p.title}\n📍 *లొకేషన్:* ${p.location}\n📐 *విస్తీర్ణం:* ${p.area}\n💰 *ధర:* ${p.price}${reward ? `\n💵 *పార్టనర్ రివార్డ్:* ${reward} (2% లో 10%)` : ""}\n\n👤 *రిఫర్ చేసినవారి ID:* ${myPhone.trim()}\n🔗 *పూర్తి వివరాలు:* ${link}`;
+      const msg = `🎁 *Ai Raj Hub — రిఫరల్ ప్రాపర్టీ*\n\n🏡 *ప్రాపర్టీ:* ${p.title}\n📍 *లొకేషన్:* ${p.location || "వరంగల్"}\n📐 *విస్తీర్ణం:* ${p.area || "-"}\n💰 *ధర:* ${p.price || "చర్చనీయాంశం"}${reward ? `\n💵 *పార్టనర్ కమీషన్ రివార్డ్:* ${reward}` : ""}\n\n🔗 *నేరుగా ఈ ప్రాపర్టీ చూడండి:*\n${link}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -564,18 +634,25 @@
       const c = document.getElementById("refPosterCanvas"), k = c.getContext("2d");
       const name = document.getElementById("refName").value.trim() || localStorage.getItem("my_ref_name") || "Ai Raj Hub Partner";
       const ph = document.getElementById("refPhone").value.trim() || localStorage.getItem("my_ref_phone") || "";
-      const grad = k.createLinearGradient(0, 0, 720, 720); grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#312e81");
-      k.fillStyle = grad; k.fillRect(0, 0, 720, 720);
-      k.fillStyle = "#eab308"; k.fillRect(45, 55, 190, 42);
-      k.fillStyle = "#0f172a"; k.font = "bold 22px sans-serif"; k.fillText("Ai Raj Hub", 78, 84);
-      k.fillStyle = "#fff"; k.font = "bold 46px sans-serif"; k.fillText("Digital Real Estate", 45, 175); k.fillText("Partner Program", 45, 230);
-      k.fillStyle = "#4ade80"; k.font = "bold 62px sans-serif"; k.fillText("10% REWARD", 45, 320);
-      k.fillStyle = "#fde047"; k.font = "bold 28px sans-serif"; k.fillText("on Ai Raj Hub's 2% Commission!", 45, 370);
-      k.fillStyle = "#cbd5e1"; k.font = "24px sans-serif"; k.fillText("Verified Plots • Houses • Lands", 45, 435); k.fillText("Warangal & Hanamkonda", 45, 472);
-      k.fillStyle = "#fff"; k.fillRect(0, 565, 720, 155);
-      k.fillStyle = "#0f172a"; k.font = "bold 32px sans-serif"; k.fillText(name, 45, 628);
-      k.fillStyle = "#475569"; k.font = "bold 26px sans-serif"; k.fillText(ph ? "+91 " + ph : "Warangal • Telangana", 45, 672);
-      k.fillStyle = "#16a34a"; k.font = "bold 22px sans-serif"; k.fillText("Trusted Partner", 510, 650);
+      const drawBase = (logoImg) => {
+        const grad = k.createLinearGradient(0, 0, 720, 720); grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#312e81");
+        k.fillStyle = grad; k.fillRect(0, 0, 720, 720);
+        if (logoImg) { k.drawImage(logoImg, 45, 45, 110, 110); }
+        k.fillStyle = "#fde047"; k.font = "bold 30px sans-serif"; k.fillText("Ai Raj Hub", logoImg ? 175 : 45, 95);
+        k.fillStyle = "#cbd5e1"; k.font = "20px sans-serif"; k.fillText("Property to Promotion", logoImg ? 175 : 45, 130);
+        k.fillStyle = "#fff"; k.font = "bold 44px sans-serif"; k.fillText("Digital Real Estate", 45, 225); k.fillText("Partner Program", 45, 278);
+        k.fillStyle = "#4ade80"; k.font = "bold 62px sans-serif"; k.fillText("10% REWARD", 45, 365);
+        k.fillStyle = "#fde047"; k.font = "bold 28px sans-serif"; k.fillText("on Ai Raj Hub's 2% Commission!", 45, 415);
+        k.fillStyle = "#cbd5e1"; k.font = "24px sans-serif"; k.fillText("Verified Plots • Houses • Lands", 45, 475);
+        k.fillStyle = "#fff"; k.fillRect(0, 565, 720, 155);
+        k.fillStyle = "#0f172a"; k.font = "bold 32px sans-serif"; k.fillText(name, 45, 628);
+        k.fillStyle = "#475569"; k.font = "bold 26px sans-serif"; k.fillText(ph ? "+91 " + ph : "Warangal • Telangana", 45, 672);
+        k.fillStyle = "#16a34a"; k.font = "bold 22px sans-serif"; k.fillText("Trusted Partner", 510, 650);
+      };
+      const img = new Image(); img.crossOrigin = "anonymous";
+      img.onload = () => drawBase(img);
+      img.onerror = () => drawBase(null);
+      img.src = "IMG-20261125-WA0021.jpg";
     }
     function openRefShareCard() { updateRefCard(); drawRefPoster(); document.getElementById("refShareMsgBox").value = getRefMessage(); openModal("refPosterModal"); }
     function toggleRefLang() { refLang = refLang === "te" ? "en" : "te"; document.getElementById("refLangBtn").textContent = refLang === "te" ? "🌐 తెలుగు" : "🌐 English"; document.getElementById("refShareMsgBox").value = getRefMessage(); }
@@ -591,15 +668,13 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
     function copyRefLink() { navigator.clipboard.writeText(document.getElementById("generatedRefLink").value); alert("మీ రిఫరల్ లింక్ కాపీ అయింది!"); }
-    function bookService(name, price) {
-      const msg = `💼 *Ai Raj Digital Studio సర్వీస్ బుకింగ్*\n\nసర్వీస్: ${name}\nఅమౌంట్: ${price}\n\nదయచేసి వివరాలు తెలియజేయండి.`;
-      window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
 
     async function shareWithPhoto(id) {
       const p = properties.find(x => x.id === id); if (!p) return;
+      const reward = calcPartnerReward(p.price);
       const refLine = activeRef ? `\n🎁 రిఫరల్ ID: ${activeRef}` : "";
-      const text = `🏡 *${p.title}*\n📍 ${p.location}\n📐 ${p.area}\n💰 ${p.price}${refLine}\n\n🔗 పూర్తి వివరాలు:\n${location.origin}${location.pathname}\n\n🌐 భూభారతి చెక్:\n${BHUBHARATI_URL}`;
+      const link = `${location.origin}${location.pathname}?prop=${p.id}${activeRef ? "&ref=" + activeRef : ""}`;
+      const text = `🏡 *${p.title}*\n📍 ${p.location}\n📐 ${p.area}\n💰 ${p.price}${reward ? `\n💵 రిఫరల్ రివార్డ్: ${reward}` : ""}${refLine}\n\n🔗 పూర్తి వివరాలు:\n${link}`;
       const firstImg = (p.images && p.images[0]) || p.image;
       if (firstImg && navigator.canShare) {
         try {
@@ -704,6 +779,8 @@
       if (tapCount >= 3) {
         tapCount = 0;
         if (prompt("Admin PIN ఎంటర్ చేయండి:") === ADMIN_PIN) {
+          document.getElementById("cfgRazorpayKey").value = localStorage.getItem("cfg_rzp_key") || "";
+          document.getElementById("cfgServiceVideo").value = localStorage.getItem("cfg_service_video") || "";
           document.getElementById("cfgTickerText").value = localStorage.getItem("cfg_ticker_text") || DEFAULT_TICKER;
           document.getElementById("cfgFirebaseKey").value = localStorage.getItem("cfg_fb_key") || "";
           document.getElementById("cfgFirebaseProject").value = localStorage.getItem("cfg_fb_project") || "ai-raj-hub";
