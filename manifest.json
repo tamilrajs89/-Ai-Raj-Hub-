@@ -1,1 +1,25 @@
-
+{
+  "name": "Ai Raj Hub — Digital Real Estate Partner",
+  "short_name": "Ai Raj Hub",
+  "description": "వరంగల్ & హన్మకొండలో వెరిఫైడ్ ప్రాపర్టీలు మరియు డిజిటల్ మార్కెటింగ్ సర్వీసులు",
+  "id": "/-Ai-Raj-Hub-/",
+  "start_url": "/-Ai-Raj-Hub-/index.html",
+  "scope": "/-Ai-Raj-Hub-/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/-Ai-Raj-Hub-/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/-Ai-Raj-Hub-/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
