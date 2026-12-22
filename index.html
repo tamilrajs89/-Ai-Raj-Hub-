@@ -255,7 +255,7 @@
     </div>
   </div>
 
-  <!-- Digital Marketing Services Modal (Overview + Explainer Video + Razorpay) -->
+  <!-- Digital Marketing Services Modal (Overview + Explainer Video + Direct UPI) -->
   <div id="servicesModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -284,22 +284,55 @@
             <div style="font-weight:800; font-size:13.5px;">🎨🎬 Poster & Video</div>
             <div style="font-size:11.5px; color:var(--muted);">ప్రాపర్టీ ప్రమోషనల్ పోస్టర్ & వీడియో/Reels ఎడిటింగ్</div>
           </div>
-          <button onclick="payWithRazorpay('Poster & Video', 999)" class="btn btn-gold" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- Pay</button>
+          <button onclick="openUpiModal('Poster & Video', 999)" class="btn btn-gold" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- Pay</button>
         </div>
         <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <div style="font-weight:800; font-size:13.5px;">📢 Meta Ads (One Week)</div>
             <div style="font-size:11.5px; color:var(--muted);">Facebook & Instagram లోకల్ టార్గెటెడ్ యాడ్స్ (7 రోజులు)</div>
           </div>
-          <button onclick="payWithRazorpay('Meta Ads (One Week)', 999)" class="btn btn-blue" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- Pay</button>
+          <button onclick="openUpiModal('Meta Ads (One Week)', 999)" class="btn btn-blue" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹999/- Pay</button>
         </div>
         <div style="background:#fefce8; border:1px solid #fde047; border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <div style="font-weight:800; font-size:13.5px;">🚀 కంప్లీట్ కాంబో (Poster + Video + Meta Ads)</div>
             <div style="font-size:11.5px; color:#854d0e;">Property to Promotion — ఒకేసారి పూర్తి ప్రమోషన్</div>
           </div>
-          <button onclick="payWithRazorpay('Poster + Video + Meta Ads (1 Week)', 1998)" class="btn btn-primary" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹1,998/- Pay</button>
+          <button onclick="openUpiModal('Poster + Video + Meta Ads (1 Week)', 1998)" class="btn btn-primary" style="padding:8px 10px; font-size:12px; flex-shrink:0;">₹1,998/- Pay</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct UPI Payment Modal -->
+  <div id="upiModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:16px; font-weight:800;">💳 Direct UPI పేమెంట్</h3>
+        <button onclick="closeModal('upiModal')" class="btn" style="background:#f1f5f9; color:#334155; padding:6px 10px;">✕</button>
+      </div>
+
+      <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:12px; text-align:center; margin-bottom:12px;">
+        <div id="upiServiceTitle" style="font-size:13px; font-weight:800; color:#15803d;"></div>
+        <div id="upiAmountText" style="font-size:26px; font-weight:900; color:#0f172a; margin:4px 0;">₹0</div>
+        <div id="upiIdDisplay" style="font-size:12px; font-weight:700; color:#334155;"></div>
+      </div>
+
+      <a id="upiPayBtn" href="#" class="btn btn-primary" style="width:100%; padding:12px; font-size:14px; text-decoration:none; margin-bottom:10px;">
+        📲 PhonePe / GPay / Paytm లో పే చేయండి
+      </a>
+      <button onclick="copyUpiId()" class="btn" style="width:100%; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; margin-bottom:14px;">
+        📋 UPI ID కాపీ చేయండి
+      </button>
+
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">
+          పేమెంట్ పూర్తయ్యాక UTR / ట్రాన్సాక్షన్ ఐడీ రాయండి:
+        </label>
+        <input type="text" id="upiUtrInput" class="form-control" placeholder="ఉదా: 432198765432" style="margin-bottom:8px;" />
+        <button onclick="confirmUpiWhatsApp()" class="btn btn-green" style="width:100%; padding:11px;">
+          ✅ WhatsApp లో పేమెంట్ కన్ఫర్మ్ చేయండి
+        </button>
       </div>
     </div>
   </div>
@@ -311,9 +344,15 @@
         <h3 style="margin:0; font-size:16px; font-weight:800;">⚙️ Admin Control (PIN: 1988)</h3>
         <button onclick="closeModal('adminModal')" class="btn" style="background:#fee2e2; color:var(--red); padding:6px 10px;">✕ Close</button>
       </div>
-      <!-- Razorpay Key -->
+      <!-- Direct UPI ID -->
+      <div style="background:#e0f2fe; border:1px solid #7dd3fc; border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">📲 Direct UPI ID (PhonePe / GPay)</div>
+        <input type="text" id="cfgUpiId" class="form-control" placeholder="ఉదా: 9700924018@ybl" style="margin-bottom:6px;" />
+        <button onclick="saveUpiId()" class="btn btn-blue" style="width:100%;">💾 Save UPI ID</button>
+      </div>
+      <!-- Razorpay Key (Optional Future Use) -->
       <div style="background:#dcfce7; border:1px solid #86efac; border-radius:12px; padding:12px; margin-bottom:12px;">
-        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">💳 Razorpay Payment Gateway Key</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:6px;">💳 Razorpay Payment Gateway Key (Optional)</div>
         <input type="text" id="cfgRazorpayKey" class="form-control" placeholder="rzp_live_... లేదా rzp_test_..." style="margin-bottom:6px;" />
         <button onclick="saveRazorpayKey()" class="btn btn-green" style="width:100%;">💾 Save Razorpay Key</button>
       </div>
@@ -377,28 +416,34 @@
     function saveServiceVideo() { localStorage.setItem("cfg_service_video", document.getElementById("cfgServiceVideo").value.trim()); loadServiceVideo(); alert("సర్వీసుల వీడియో సేవ్ అయింది!"); }
     function saveRazorpayKey() { localStorage.setItem("cfg_rzp_key", document.getElementById("cfgRazorpayKey").value.trim()); alert("Razorpay Key సేవ్ అయింది!"); }
 
-    function payWithRazorpay(serviceName, amountInRupees) {
-      const rzpKey = localStorage.getItem("cfg_rzp_key") || "";
-      if (!rzpKey) {
-        const msg = `💼 *Ai Raj Digital Studio సర్వీస్ బుకింగ్*\n\nసర్వీస్: ${serviceName}\nఅమౌంట్: ₹${amountInRupees}/-\n\nదయచేసి పేమెంట్ వివరాలు పంపండి.`;
-        window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-        return;
-      }
-      const options = {
-        key: rzpKey,
-        amount: amountInRupees * 100,
-        currency: "INR",
-        name: "Ai Raj Hub",
-        description: serviceName,
-        image: "IMG-20261125-WA0021.jpg",
-        handler: function (response) {
-          const msg = `✅ *Razorpay పేమెంట్ సక్సెస్!*\n\nసర్వీస్: ${serviceName}\nఅమౌంట్: ₹${amountInRupees}/-\nPayment ID: ${response.razorpay_payment_id}`;
-          window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-        },
-        theme: { color: "#0f172a" }
-      };
-      const rzp = new Razorpay(options);
-      rzp.open();
+    // Direct UPI Payment Functions
+    let currentUpiService = "", currentUpiAmount = 0;
+    function saveUpiId() {
+      localStorage.setItem("cfg_upi_id", document.getElementById("cfgUpiId").value.trim());
+      alert("UPI ID సేవ్ అయింది!");
+    }
+    function openUpiModal(serviceName, amount) {
+      const upiId = localStorage.getItem("cfg_upi_id") || "9700924018@ybl";
+      currentUpiService = serviceName;
+      currentUpiAmount = amount;
+      document.getElementById("upiServiceTitle").textContent = serviceName;
+      document.getElementById("upiAmountText").textContent = `₹${amount}/-`;
+      document.getElementById("upiIdDisplay").textContent = `UPI ID: ${upiId}`;
+      document.getElementById("upiUtrInput").value = "";
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("Ai Raj Hub")}&am=${amount}&cu=INR&tn=${encodeURIComponent(serviceName)}`;
+      document.getElementById("upiPayBtn").href = upiUrl;
+      closeModal("servicesModal");
+      openModal("upiModal");
+    }
+    function copyUpiId() {
+      const upiId = localStorage.getItem("cfg_upi_id") || "9700924018@ybl";
+      navigator.clipboard.writeText(upiId);
+      alert("UPI ID కాపీ అయింది: " + upiId);
+    }
+    function confirmUpiWhatsApp() {
+      const utr = document.getElementById("upiUtrInput").value.trim();
+      const msg = `✅ *Direct UPI పేమెంట్ వివరాలు*\n\nసర్వీస్: ${currentUpiService}\nఅమౌంట్: ₹${currentUpiAmount}/-\nUTR / Ref No: ${utr || "స్క్రీన్‌షాట్ పంపుతున్నాను"}\n\nదయచేసి చెక్ చేసి కన్ఫర్మ్ చేయండి.`;
+      window.open(`https://wa.me/91${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     const banners = [
@@ -779,6 +824,7 @@
       if (tapCount >= 3) {
         tapCount = 0;
         if (prompt("Admin PIN ఎంటర్ చేయండి:") === ADMIN_PIN) {
+          document.getElementById("cfgUpiId").value = localStorage.getItem("cfg_upi_id") || "9700924018@ybl";
           document.getElementById("cfgRazorpayKey").value = localStorage.getItem("cfg_rzp_key") || "";
           document.getElementById("cfgServiceVideo").value = localStorage.getItem("cfg_service_video") || "";
           document.getElementById("cfgTickerText").value = localStorage.getItem("cfg_ticker_text") || DEFAULT_TICKER;
