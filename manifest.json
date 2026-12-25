@@ -10,16 +10,16 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "/-Ai-Raj-Hub-/Ai_Raj_Hub_Logo-1.png",
+      "src": "/-Ai-Raj-Hub-/app-icon.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/-Ai-Raj-Hub-/Ai_Raj_Hub_Logo-1.png",
+      "src": "/-Ai-Raj-Hub-/app-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
