@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <title>Ai Raj Hub — Digital Real Estate Partner</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -37,13 +37,16 @@
     }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
-    .brand img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; border: 1.5px solid var(--gold); background: var(--navy-light); }
+    .brand img {
+      width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
+      border: 1.5px solid var(--gold); background: var(--navy-light); display: block;
+    }
     .brand-title { font-size: 16px; font-weight: 800; color: var(--gold); line-height: 1.15; }
     .brand-sub { font-size: 10px; color: #cbd5e1; display: flex; align-items: center; gap: 4px; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; }
     .lang-btn {
       background: var(--navy-light); color: var(--gold); border: 1px solid var(--gold);
-      border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 20px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .search-wrap { margin-top: 8px; }
     .search-wrap input {
@@ -51,7 +54,7 @@
       border-radius: 10px; padding: 9px 12px; font-size: 13px; outline: none;
     }
 
-    /* Install & Ref Banners */
+    /* Ref Banner */
     .ref-banner {
       background: #dbeafe; color: #1e3a8a; border-bottom: 1px solid #93c5fd;
       font-size: 12px; font-weight: 600; padding: 6px 14px; text-align: center;
@@ -110,10 +113,7 @@
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
     }
-    .img-box img {
-      width: 100%; height: 100%; object-fit: contain; /* NO-CROP: fully visible */
-      display: block;
-    }
+    .img-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .badge-left {
       position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 700;
       padding: 4px 8px; border-radius: 6px;
@@ -146,7 +146,7 @@
     .btn-red { background: var(--red); color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
 
-    /* Budget / Area Request Box */
+    /* Request Box */
     .req-box {
       background: #fffbeb; border: 1.5px dashed var(--gold); border-radius: 14px;
       padding: 14px; text-align: center; margin-top: 10px;
@@ -156,7 +156,7 @@
 
     .disclaimer {
       font-size: 11px; color: var(--muted); text-align: center;
-      padding: 12px 6px 4px;
+      padding: 12px 6px 18px;
     }
 
     /* Forms & Panels */
@@ -211,28 +211,28 @@
     .service-card p { font-size: 11px; color: var(--muted); }
     .service-price { font-size: 15px; font-weight: 800; color: var(--gold-dark); }
 
-    /* Floating WhatsApp Button */
+    /* Floating WhatsApp Button — non-obstructive */
     .fab-wa {
-      position: fixed; right: 14px; bottom: 72px; z-index: 55;
-      background: #16a34a; color: #fff; width: 48px; height: 48px;
+      position: fixed; right: 12px; bottom: 70px; z-index: 55;
+      background: #16a34a; color: #fff; width: 42px; height: 42px;
       border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-size: 24px; text-decoration: none; box-shadow: 0 4px 14px rgba(22,163,74,0.45);
+      font-size: 20px; text-decoration: none; box-shadow: 0 3px 12px rgba(22,163,74,0.45);
       border: 2px solid #fff;
     }
 
-    /* Bottom Nav */
+    /* Clean 4-Tab Bottom Nav (Admin hidden -> 5 taps on logo) */
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       background: #ffffff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 2px;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
-      font-size: 10px; font-weight: 700; display: flex; flex-direction: column;
+      font-size: 11px; font-weight: 700; display: flex; flex-direction: column;
       align-items: center; gap: 2px; cursor: pointer; padding: 4px 2px;
     }
-    .nav-btn span.ico { font-size: 18px; }
+    .nav-btn span.ico { font-size: 19px; }
     .nav-btn.active { color: var(--navy); }
 
     /* Modals */
@@ -257,14 +257,23 @@
       padding: 10px; margin-bottom: 10px; font-size: 12px;
     }
     .admin-item p { margin: 3px 0; color: #334155; }
+
+    /* Clean Print-to-PDF for MoU */
+    @media print {
+      body * { visibility: hidden !important; }
+      #mouModal, #mouModal * { visibility: visible !important; }
+      #mouModal { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; padding: 0 !important; }
+      #mouModal .modal { box-shadow: none !important; max-width: 100% !important; max-height: none !important; border: none !important; }
+      #mouModal .modal-head button, #mouModal .card-actions { display: none !important; }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="header-top">
-      <div class="brand" id="logoTap">
-        <img src="app-icon.png" alt="Ai Raj Hub" onerror="this.style.display='none'" />
+      <div class="brand" id="logoTap" title="Ai Raj Hub">
+        <img id="headerLogo" src="./app-icon.png" alt="Ai Raj Hub" />
         <div>
           <div class="brand-title">Ai Raj Hub</div>
           <div class="brand-sub"><span class="dot"></span> Digital Real Estate Partner</div>
@@ -284,41 +293,40 @@
     <!-- HOME TAB -->
     <section id="tab-home">
       <div class="hero">
-        <span class="hero-tag">VERIFIED DEALS</span>
-        <h1>వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్</h1>
-        <p>5-పాయింట్ లీగల్ వెరిఫికేషన్ & డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్</p>
-        <button class="hero-btn" onclick="switchTab('sell')">ప్రాపర్టీ లిస్ట్ చేయండి →</button>
+        <span class="hero-tag" data-i18n="heroTag">VERIFIED DEALS</span>
+        <h1 data-i18n="heroTitle">వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్</h1>
+        <p data-i18n="heroSub">5-పాయింట్ లీగల్ వెరిఫికేషన్ & డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్</p>
+        <button class="hero-btn" onclick="switchTab('sell')" data-i18n="heroBtn">ప్రాపర్టీ లిస్ట్ చేయండి →</button>
       </div>
 
       <div class="sec-head">
-        <h2>ప్రాపర్టీ కేటగిరీలు</h2>
-        <button class="sec-link" onclick="setCat('all')">అన్నీ చూడండి (All)</button>
+        <h2 data-i18n="catTitle">ప్రాపర్టీ కేటగిరీలు</h2>
+        <button class="sec-link" onclick="setCat('all')" data-i18n="viewAll">అన్నీ చూడండి (All)</button>
       </div>
       <div class="cat-grid" id="catGrid"></div>
 
       <div class="pills" id="budgetPills">
-        <button class="pill active" data-max="9999">అన్ని బడ్జెట్లు</button>
-        <button class="pill" data-max="25">₹25L లోపు</button>
-        <button class="pill" data-max="45">₹45L లోపు</button>
-        <button class="pill" data-max="85">₹85L లోపు</button>
+        <button class="pill active" data-max="9999" data-i18n="allBudgets">అన్ని బడ్జెట్లు</button>
+        <button class="pill" data-max="25">₹25L</button>
+        <button class="pill" data-max="45">₹45L</button>
+        <button class="pill" data-max="85">₹85L</button>
       </div>
 
       <div class="sec-head">
-        <h2>వెరిఫైడ్ ప్రాపర్టీలు</h2>
+        <h2 data-i18n="verifiedProps">వెరిఫైడ్ ప్రాపర్టీలు</h2>
         <span id="propCount" style="font-size:12px;color:var(--muted);font-weight:700;"></span>
       </div>
       <div id="propertyList"></div>
 
-      <!-- Budget / Area Request CTA -->
       <div class="req-box">
-        <h3>మీకు నచ్చిన ప్రాపర్టీ కనిపించలేదా?</h3>
-        <p>మీకు ఏ ఏరియాలో, ఎంత బడ్జెట్‌లో కావాలో చెప్పండి — మేమే వెతికి చూపిస్తాం.</p>
-        <a class="btn btn-green" href="https://wa.me/919700924018?text=నమస్కారం%20Ai%20Raj%20Hub!%20నాకు%20ఈ%20ఏరియా%20&%20బడ్జెట్‌లో%20ప్రాపర్టీ%20కావాలి:" target="_blank">
+        <h3 data-i18n="reqTitle">మీకు నచ్చిన ప్రాపర్టీ కనిపించలేదా?</h3>
+        <p data-i18n="reqSub">మీకు ఏ ఏరియాలో, ఎంత బడ్జెట్‌లో కావాలో చెప్పండి — మేమే వెతికి చూపిస్తాం.</p>
+        <a class="btn btn-green" href="https://wa.me/919700924018?text=నమస్కారం%20Ai%20Raj%20Hub!%20నాకు%20ఈ%20ఏరియా%20&%20బడ్జెట్‌లో%20ప్రాపర్టీ%20కావాలి:" target="_blank" data-i18n="reqBtn">
           📲 WhatsApp లో రిక్వెస్ట్ పంపండి
         </a>
       </div>
 
-      <div class="disclaimer">
+      <div class="disclaimer" data-i18n="disclaimer">
         ⚠️ ప్రాపర్టీ కొనే ముందు బయ్యర్లు తమ సొంత లాయర్‌తో డాక్యుమెంట్లను మరోసారి చెక్ చేసుకోవాలి.
       </div>
     </section>
@@ -333,7 +341,7 @@
       </div>
 
       <div class="panel">
-        <h2>మీ ప్రాపర్టీని అమ్మండి (MoU తో)</h2>
+        <h2 data-i18n="sellTitle">మీ ప్రాపర్టీని అమ్మండి (MoU తో)</h2>
         <p class="sub">మీ సర్వే నంబర్, ఫోన్ నంబర్ మరియు డాక్యుమెంట్లు పబ్లిక్‌లో కనిపించవు — Admin వద్ద సురక్షితంగా ఉంటాయి.</p>
 
         <form id="sellForm">
@@ -421,7 +429,7 @@
           <button type="button" class="btn btn-outline" id="clearSig" style="margin-top:6px;width:auto;">సంతకం క్లియర్ చేయండి</button>
 
           <button type="submit" class="btn btn-gold" style="width:100%;margin-top:14px;padding:12px;font-size:14px;">
-            సబ్మిట్ చేయండి & 📄 MoU డౌన్‌లోడ్ చేసుకోండి
+            సబ్మిట్ చేయండి & 📄 MoU పొందండి
           </button>
         </form>
       </div>
@@ -430,7 +438,7 @@
     <!-- REFERRAL TAB -->
     <section id="tab-ref" class="hidden">
       <div class="panel">
-        <h2>🎁 10% రిఫరల్ రివార్డ్ ప్రోగ్రామ్</h2>
+        <h2 data-i18n="refTitle">🎁 10% రిఫరల్ రివార్డ్ ప్రోగ్రామ్</h2>
         <div class="reward-box">
           సక్సెస్‌ఫుల్ డీల్ అయిన తర్వాత <strong>Ai Raj Hub కు వచ్చే కమిషన్ (2%) లో 10% రివార్డ్</strong> మీకే!<br />
           <span style="font-size:12px;">ఉదా: ₹10 లక్షల డీల్ → 2% కమిషన్ ₹20,000 → మీ రివార్డ్ <strong>₹2,000</strong></span>
@@ -453,7 +461,7 @@
     <!-- SERVICES TAB -->
     <section id="tab-services" class="hidden">
       <div class="panel">
-        <h2>📣 Property to Promotion — సర్వీసులు</h2>
+        <h2 data-i18n="srvTitle">📣 Property to Promotion — సర్వీసులు</h2>
         <p class="sub">మీ ప్రాపర్టీ త్వరగా అమ్ముడుపోవడానికి మా డిజిటల్ ప్రమోషన్ సేవలు:</p>
 
         <div class="service-card">
@@ -491,7 +499,7 @@
       </div>
     </section>
 
-    <!-- ADMIN TAB -->
+    <!-- ADMIN TAB (Open via 5 taps on logo) -->
     <section id="tab-admin" class="hidden">
       <div class="panel" id="adminLoginBox">
         <h2>🔒 Admin లాగిన్</h2>
@@ -510,16 +518,15 @@
 
   </main>
 
-  <!-- Floating WhatsApp -->
-  <a class="fab-wa" href="https://wa.me/919700924018?text=నమస్కారం%20Ai%20Raj%20Hub!" target="_blank" title="WhatsApp">💬</a>
+  <!-- Floating WhatsApp (Only visible on Home tab) -->
+  <a id="fabWa" class="fab-wa" href="https://wa.me/919700924018?text=నమస్కారం%20Ai%20Raj%20Hub!" target="_blank" title="WhatsApp">💬</a>
 
-  <!-- Bottom Nav -->
+  <!-- Clean 4-Tab Bottom Nav -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home"><span class="ico">🏠</span><span>హోమ్</span></button>
-    <button class="nav-btn" data-tab="sell"><span class="ico">➕</span><span>అమ్మండి</span></button>
-    <button class="nav-btn" data-tab="ref"><span class="ico">🎁</span><span>10% రిఫరల్</span></button>
-    <button class="nav-btn" data-tab="services"><span class="ico">🎬</span><span>సర్వీస్</span></button>
-    <button class="nav-btn" data-tab="admin"><span class="ico">🔒</span><span>Admin</span></button>
+    <button class="nav-btn active" data-tab="home"><span class="ico">🏠</span><span data-i18n="navHome">హోమ్</span></button>
+    <button class="nav-btn" data-tab="sell"><span class="ico">➕</span><span data-i18n="navSell">అమ్మండి</span></button>
+    <button class="nav-btn" data-tab="ref"><span class="ico">🎁</span><span data-i18n="navRef">10% రిఫరల్</span></button>
+    <button class="nav-btn" data-tab="services"><span class="ico">🎬</span><span data-i18n="navSrv">సర్వీస్</span></button>
   </nav>
 
   <!-- YouTube Modal -->
@@ -583,7 +590,7 @@
     </div>
   </div>
 
-  <!-- MoU Modal -->
+  <!-- MoU Modal (PDF / Print + HTML Download) -->
   <div class="modal-bg hidden" id="mouModal">
     <div class="modal" style="max-width:540px;">
       <div class="modal-head">
@@ -591,31 +598,102 @@
         <button class="close-btn" onclick="closeModal('mouModal')">✕</button>
       </div>
       <div id="mouContent" style="border:1px solid var(--border);padding:12px;border-radius:8px;font-size:12px;line-height:1.5;"></div>
-      <button class="btn btn-gold" id="downloadMouBtn" style="width:100%;margin-top:10px;">⬇️ MoU డౌన్‌లోడ్ (HTML సేవ్)</button>
+      <div class="card-actions" style="margin-top:10px;">
+        <button class="btn btn-navy" onclick="window.print()">🖨️ PDF సేవ్ / ప్రింట్</button>
+        <button class="btn btn-gold" id="downloadMouBtn">⬇️ HTML డౌన్‌లోడ్</button>
+      </div>
     </div>
   </div>
 
   <script>
-    // PWA Service Worker Registration (Fixes "This app cannot be installed")
+    // PWA Service Worker Registration
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
+    // Logo Fallback Fix (never hide logo completely)
+    const logoFiles = ['./app-icon.png', './logo.png', './Ai_Raj_Hub_Logo-1.png'];
+    let logoIdx = 0;
+    const headerLogo = document.getElementById('headerLogo');
+    headerLogo.addEventListener('error', () => {
+      logoIdx++;
+      if (logoIdx < logoFiles.length) headerLogo.src = logoFiles[logoIdx];
+    });
 
     const LIVE_BASE_URL = "https://tamilrajs89.github.io/-Ai-Raj-Hub-/";
     const WA_NUMBER = "919700924018";
     const UPI_ID = "9700924018-2@ybl";
     const ADMIN_PIN = "1988";
 
+    // Language Dictionary (Working EN / తె toggle)
+    let currentLang = "te";
+    const i18n = {
+      te: {
+        searchPh: "ఏరియా వెతకండి (హన్మకొండ, శివనగర్, వడ్డేపల్లి...)",
+        heroTag: "VERIFIED DEALS",
+        heroTitle: "వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్",
+        heroSub: "5-పాయింట్ లీగల్ వెరిఫికేషన్ & డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్",
+        heroBtn: "ప్రాపర్టీ లిస్ట్ చేయండి →",
+        catTitle: "ప్రాపర్టీ కేటగిరీలు",
+        viewAll: "అన్నీ చూడండి (All)",
+        allBudgets: "అన్ని బడ్జెట్లు",
+        verifiedProps: "వెరిఫైడ్ ప్రాపర్టీలు",
+        reqTitle: "మీకు నచ్చిన ప్రాపర్టీ కనిపించలేదా?",
+        reqSub: "మీకు ఏ ఏరియాలో, ఎంత బడ్జెట్‌లో కావాలో చెప్పండి — మేమే వెతికి చూపిస్తాం.",
+        reqBtn: "📲 WhatsApp లో రిక్వెస్ట్ పంపండి",
+        disclaimer: "⚠️ ప్రాపర్టీ కొనే ముందు బయ్యర్లు తమ సొంత లాయర్‌తో డాక్యుమెంట్లను మరోసారి చెక్ చేసుకోవాలి.",
+        sellTitle: "మీ ప్రాపర్టీని అమ్మండి (MoU తో)",
+        refTitle: "🎁 10% రిఫరల్ రివార్డ్ ప్రోగ్రామ్",
+        srvTitle: "📣 Property to Promotion — సర్వీసులు",
+        navHome: "హోమ్", navSell: "అమ్మండి", navRef: "10% రిఫరల్", navSrv: "సర్వీస్",
+        lockNote: "🔒 సర్వే నంబర్ & ఓనర్ వివరాలు సైట్ విజిట్ / MoU తర్వాత ఇవ్వబడతాయి.",
+        btnVideo: "▶️ వీడియో", btnVisit: "📅 విజిట్", btnShare: "📲 షేర్"
+      },
+      en: {
+        searchPh: "Search area (Hanamkonda, Shivanagar, Waddepally...)",
+        heroTag: "VERIFIED DEALS",
+        heroTitle: "Trusted Property Deals in Warangal & Hanamkonda",
+        heroSub: "5-Point Legal Verification & Direct Owner Settlement",
+        heroBtn: "List Your Property →",
+        catTitle: "Property Categories",
+        viewAll: "View All",
+        allBudgets: "All Budgets",
+        verifiedProps: "Verified Properties",
+        reqTitle: "Didn't find what you need?",
+        reqSub: "Tell us your preferred area & budget — we will find it for you.",
+        reqBtn: "📲 Send Request on WhatsApp",
+        disclaimer: "⚠️ Buyers are advised to independently verify all documents with their own lawyer before purchasing.",
+        sellTitle: "Sell Your Property (With MoU)",
+        refTitle: "🎁 10% Referral Reward Program",
+        srvTitle: "📣 Property to Promotion — Services",
+        navHome: "Home", navSell: "Sell", navRef: "10% Refer", navSrv: "Services",
+        lockNote: "🔒 Survey number & owner contact are shared only after site visit / MoU.",
+        btnVideo: "▶️ Video", btnVisit: "📅 Visit", btnShare: "📲 Share"
+      }
+    };
+
     const categories = [
-      { id: "plots", icon: "📐", name: "ఓపెన్ ప్లాట్స్" },
-      { id: "houses", icon: "🏡", name: "ఇళ్లు / విల్లాలు" },
-      { id: "flats", icon: "🏢", name: "ఫ్లాట్స్" },
-      { id: "agri", icon: "🌾", name: "వ్యవసాయ భూమి" },
-      { id: "commercial", icon: "🏪", name: "కమర్షియల్" },
-      { id: "ventures", icon: "🏘️", name: "కొత్త వెంచర్లు" }
+      { id: "plots", icon: "📐", te: "ఓపెన్ ప్లాట్స్", en: "Open Plots" },
+      { id: "houses", icon: "🏡", te: "ఇళ్లు / విల్లాలు", en: "Houses / Villas" },
+      { id: "flats", icon: "🏢", te: "ఫ్లాట్స్", en: "Flats" },
+      { id: "agri", icon: "🌾", te: "వ్యవసాయ భూమి", en: "Agri Land" },
+      { id: "commercial", icon: "🏪", te: "కమర్షియల్", en: "Commercial" },
+      { id: "ventures", icon: "🏘️", te: "కొత్త వెంచర్లు", en: "Venture Plots" }
     ];
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "te" ? "en" : "te";
+      const dict = i18n[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("searchInput").placeholder = dict.searchPh;
+      renderCats();
+      renderProps();
+    });
 
     const defaultPlaceholder = (label) =>
       "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
@@ -654,7 +732,8 @@
       }
     ];
 
-    let properties = JSON.parse(localStorage.getItem("arh_props") || "null") || sampleProperties;
+    let stored = JSON.parse(localStorage.getItem("arh_props") || "null");
+    let properties = (Array.isArray(stored) && stored.length > 0) ? stored : sampleProperties;
     let selectedCat = "all";
     let maxBudget = 9999;
     let uploadedPhotoBase64 = "";
@@ -682,7 +761,7 @@
       document.getElementById("catGrid").innerHTML = categories.map(c => `
         <div class="cat-card ${selectedCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">
           <div class="cat-icon">${c.icon}</div>
-          <div class="cat-name">${c.name}</div>
+          <div class="cat-name">${currentLang === 'te' ? c.te : c.en}</div>
         </div>
       `).join("");
     }
@@ -699,6 +778,7 @@
     document.getElementById("searchInput").addEventListener("input", renderProps);
 
     function renderProps() {
+      const dict = i18n[currentLang];
       const q = document.getElementById("searchInput").value.toLowerCase();
       const filtered = properties.filter(p => {
         const matchCat = selectedCat === "all" || p.category === selectedCat;
@@ -713,8 +793,8 @@
         return;
       }
       list.innerHTML = filtered.map(p => {
-        const shareRef = localStorage.getItem("arh_my_ref") || activeRef;
-        const shareLink = shareRef ? `${LIVE_BASE_URL}?ref=${shareRef}` : LIVE_BASE_URL;
+        const shareRef = localStorage.getItem("arh_my_ref") || activeRef || "";
+        const shareLink = shareRef ? `${LIVE_BASE_URL}?ref=${encodeURIComponent(shareRef)}` : LIVE_BASE_URL;
         const shareMsg = `🏡 ${p.title} (${p.id})\n📍 ${p.area}\n📏 ${p.size} | 🧭 ${p.facing}\n💰 ₹${p.price} లక్షలు\n\nవివరాలు & సైట్ విజిట్ కోసం:\n${shareLink}`;
         return `
         <div class="prop-card">
@@ -734,11 +814,11 @@
               <span>📍 ${p.area}</span>
               <span>📏 ${p.size}</span>
             </div>
-            <div class="lock-note">🔒 సర్వే నంబర్ & ఓనర్ వివరాలు సైట్ విజిట్ / MoU తర్వాత ఇవ్వబడతాయి.</div>
+            <div class="lock-note">${dict.lockNote}</div>
             <div class="card-actions">
-              ${p.youtube ? `<button class="btn btn-red" onclick="openYt('${p.youtube}')">▶️ వీడియో</button>` : ''}
-              <button class="btn btn-green" onclick="openVisit('${p.id}')">📅 విజిట్</button>
-              <a class="btn btn-outline" href="https://wa.me/?text=${encodeURIComponent(shareMsg)}" target="_blank">📲 షేర్</a>
+              ${p.youtube ? `<button class="btn btn-red" onclick="openYt('${p.youtube}')">${dict.btnVideo}</button>` : ''}
+              <button class="btn btn-green" onclick="openVisit('${p.id}')">${dict.btnVisit}</button>
+              <a class="btn btn-outline" href="https://wa.me/?text=${encodeURIComponent(shareMsg)}" target="_blank">${dict.btnShare}</a>
             </div>
           </div>
         </div>`;
@@ -845,7 +925,7 @@
       openMou(id);
     });
 
-    // MoU Viewer & Download
+    // MoU Viewer & Download (PDF Print + HTML)
     window.openMou = (id) => {
       const p = properties.find(x => x.id === id);
       if (!p) return;
@@ -918,7 +998,7 @@
       closeModal("upiModal");
     });
 
-    // Admin Panel
+    // Admin Panel (Opened by tapping logo 5 times)
     document.getElementById("adminLoginBtn").addEventListener("click", () => {
       if (document.getElementById("adminPinInput").value === ADMIN_PIN) {
         document.getElementById("adminLoginBox").classList.add("hidden");
@@ -966,6 +1046,7 @@
       document.getElementById(`tab-${tab}`).classList.remove("hidden");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("searchBarWrap").classList.toggle("hidden", tab !== "home");
+      document.getElementById("fabWa").classList.toggle("hidden", tab !== "home");
       if (tab === "sell") setTimeout(resizeCanvas, 50);
     }
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
