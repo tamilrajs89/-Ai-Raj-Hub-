@@ -596,6 +596,13 @@
   </div>
 
   <script>
+    // PWA Service Worker Registration (Fixes "This app cannot be installed")
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
     const LIVE_BASE_URL = "https://tamilrajs89.github.io/-Ai-Raj-Hub-/";
     const WA_NUMBER = "919700924018";
     const UPI_ID = "9700924018-2@ybl";
