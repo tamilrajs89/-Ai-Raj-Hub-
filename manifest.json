@@ -5,18 +5,18 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#020b1f",
+  "theme_color": "#020b1f",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./Ai_Raj_Hub_512x512.png",
+      "src": "./hub-logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./Ai_Raj_Hub_512x512.png",
+      "src": "./hub-logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
