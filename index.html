@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --navy: #020b1f; --navy-light: #0f172a; --gold: #f59e0b; --gold-light: #fde68a;
@@ -62,11 +63,11 @@
       background: linear-gradient(90deg, #fde68a, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .brand-text p { font-size: 9px; color: #cbd5e1; margin-top: 1px; }
-    .header-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .header-actions { display: flex; gap: 7px; align-items: center; flex-shrink: 0; }
     .btn-wa-top {
-      background: var(--green); color: #fff; border: none; border-radius: 10px;
-      width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 17px; text-decoration: none;
+      background: #25D366; color: #fff; border: none; border-radius: 50%;
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; box-shadow: 0 2px 8px rgba(37,211,102,0.4);
     }
     .btn-lang {
       background: rgba(255,255,255,0.12); color: #fde68a; border: 1px solid rgba(245,158,11,0.55);
@@ -99,7 +100,7 @@
     .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.45); }
     .hero-dot.active { background: var(--gold); width: 16px; border-radius: 4px; }
 
-    /* Quick Action Pills */
+    /* Quick Role Grid */
     .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
     .role-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 4px;
@@ -145,7 +146,7 @@
       font-size: 8.5px; font-weight: 700; padding: 2px 5px; border-radius: 5px;
     }
     .badge-fav {
-      position: absolute; bottom: 6px; right: 6px; background: rgba(255,255,255,0.9);
+      position: absolute; bottom: 6px; right: 6px; background: rgba(255,255,255,0.92);
       border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 13px; cursor: pointer;
     }
     .prop-body { padding: 8px 9px; }
@@ -162,7 +163,7 @@
     }
     .card h3 { font-size: 14.5px; color: var(--navy); margin-bottom: 4px; }
     .card p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 7px; }
-    .price-tag { font-size: 19px; font-weight: 800; color: #b45309; margin-bottom: 6px; }
+    .price-tag { font-size: 20px; font-weight: 800; color: #b45309; margin-bottom: 6px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     .kpi-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 9px; text-align: center; }
     .kpi-box b { display: block; font-size: 16px; color: var(--navy); }
@@ -170,14 +171,37 @@
 
     .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn {
-      padding: 8px 11px; border-radius: 10px; border: none; font-size: 11.5px; font-weight: 700;
-      cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      padding: 8px 12px; border-radius: 10px; border: none; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
     .btn-gold { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #020b1f; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-gray { background: #e2e8f0; color: var(--navy); }
+
+    /* Store Configs Style ON/OFF Toggle Card */
+    .config-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .config-info h4 { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .config-info p { font-size: 11px; color: var(--muted); margin: 0; }
+    .switch-pill {
+      position: relative; width: 64px; height: 32px; border-radius: 999px; border: none;
+      background: #cbd5e1; cursor: pointer; flex-shrink: 0; transition: background 0.2s ease;
+      display: flex; align-items: center; padding: 0 6px; font-size: 10px; font-weight: 800; color: #fff;
+    }
+    .switch-pill.on { background: #3b82f6; justify-content: flex-start; padding-left: 10px; }
+    .switch-pill.off { background: #e2e8f0; color: #3b82f6; border: 1.5px solid #93c5fd; justify-content: flex-end; padding-right: 9px; }
+    .switch-pill::after {
+      content: ""; position: absolute; top: 3px; width: 26px; height: 26px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: all 0.2s ease;
+    }
+    .switch-pill.on::after { right: 3px; }
+    .switch-pill.off::after { left: 3px; background: #3b82f6; }
 
     /* Bottom Nav */
     nav.bottom-nav {
@@ -203,28 +227,25 @@
     }
     .modal-close {
       position: sticky; top: 0; float: right; background: #e2e8f0; border: none;
-      width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer; z-index: 5;
     }
     .gallery-grid { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
     .gallery-grid img { height: 145px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
-    .form-group { margin-bottom: 8px; }
-    .form-group label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 3px; color: var(--navy); }
+    .form-group { margin-bottom: 9px; }
+    .form-group label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; color: var(--navy); }
     .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border); font-size: 12px; font-family: inherit;
+      width: 100%; padding: 9px 10px; border-radius: 9px; border: 1.5px solid var(--border); font-size: 12.5px; font-family: inherit;
     }
-    .toggle-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 8px 10px; background: #f8fafc; border-radius: 10px; margin-bottom: 6px; border: 1px solid var(--border);
-      font-size: 11.5px; font-weight: 700;
-    }
-    .admin-tabs { display: flex; gap: 5px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 4px; }
+    .admin-tabs { display: flex; gap: 5px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
     .admin-tab {
-      padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9;
       font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .admin-tab.active { background: var(--navy); color: #fde68a; border-color: var(--gold); }
-    .sig-canvas { width: 100%; height: 140px; border: 2px dashed var(--navy); border-radius: 10px; background: #fff; touch-action: none; }
+    .sig-canvas { width: 100%; height: 135px; border: 2px dashed var(--navy); border-radius: 10px; background: #fff; touch-action: none; }
     .note-box { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px 10px; font-size: 11px; color: #78350f; margin-bottom: 10px; }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; margin: 10px 0; }
+    .check-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -247,32 +268,33 @@
       <img src="./hub-logo.png" alt="Ai Raj Hub" />
       <div class="brand-text">
         <h1>Ai Raj Hub</h1>
-        <p data-en="Digital Real Estate Partner — Property to Promotion" data-te="Digital Real Estate Partner — Property to Promotion">Digital Real Estate Partner — Property to Promotion</p>
+        <p>Digital Real Estate Partner — Property to Promotion</p>
       </div>
     </div>
     <div class="header-actions">
-      <a id="headerWaBtn" class="btn-wa-top" href="https://wa.me/919700924018" target="_blank" title="WhatsApp">💬</a>
+      <!-- Real WhatsApp SVG Icon -->
+      <a id="headerWaBtn" class="btn-wa-top" href="https://wa.me/919700924018" target="_blank" title="WhatsApp">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+      </a>
       <button id="langToggleBtn" class="btn-lang" onclick="toggleLanguage()">EN</button>
     </div>
   </header>
 
   <!-- Marquee -->
   <div id="marqueeWrap" class="marquee-wrap">
-    <div id="marqueeText" class="marquee-text">✨ Ai Raj Hub — తెలంగాణ రియల్ ఎస్టేట్ ప్లాట్‌ఫామ్ • 0% కొనుగోలుదారు కమిషన్ • 2% అమ్మకందారు కమిషన్ • 10% రెఫరల్ రివార్డ్! ✨</div>
+    <div id="marqueeText" class="marquee-text">✨ Ai Raj Hub — తెలంగాణ రియల్ ఎస్టేట్ ప్లాట్‌ఫామ్ • 0% Buyer Fee • 2% Seller Commission • 10% Referral Reward! ✨</div>
   </div>
 
   <main>
     <!-- 1. HOME / BUY TAB -->
     <section id="tab-home">
       <div id="heroSlider" class="hero-slider"></div>
-
       <div class="role-grid">
-        <div class="role-card" onclick="switchTab('home')"><span>🏠</span>Buy</div>
-        <div class="role-card" onclick="switchTab('sell')"><span>📢</span>Sell/Rent</div>
-        <div class="role-card" onclick="switchTab('refer')"><span>🤝</span>Refer 10%</div>
-        <div class="role-card" onclick="switchTab('services')"><span>🚀</span>Promote</div>
+        <div class="role-card" onclick="switchTab('home')"><span>🏠</span><b data-t="navBuy">Buy</b></div>
+        <div class="role-card" onclick="switchTab('sell')"><span>📢</span><b data-t="navSell">Sell/Rent</b></div>
+        <div class="role-card" onclick="switchTab('refer')"><span>🤝</span><b data-t="navRefer">Refer 10%</b></div>
+        <div class="role-card" onclick="switchTab('services')"><span>🚀</span><b data-t="navPromote">Promote</b></div>
       </div>
-
       <div id="catScroll" class="cat-scroll"></div>
       <div class="filter-row">
         <input type="text" id="searchInput" placeholder="🔍 ఏరియా / ID వెతకండి..." oninput="renderProperties()" />
@@ -286,26 +308,63 @@
       <div id="propGrid" class="prop-grid"></div>
     </section>
 
-    <!-- 2. SELL / RENT TAB -->
+    <!-- 2. SELL / RENT TAB (Full Media + Docs + 2% Terms + E-Sign + Payment) -->
     <section id="tab-sell" class="hidden">
       <div class="card">
-        <h3>📢 Sell / Rent Your Property</h3>
-        <p>మీ ప్రాపర్టీని Ai Raj Hub లో నమోదు చేయండి. <b>2% Seller Commission</b> (డీల్ పూర్తయిన తర్వాతే) — అడ్మిన్ పరిశీలన తర్వాత ప్రాపర్టీ లైవ్ అవుతుంది.</p>
-        <div class="form-group"><label>టైటిల్</label><input id="sTitle" placeholder="ఉదా: 200 గజాల ఓపెన్ ప్లాట్ - హనుమకొండ" /></div>
-        <div class="form-group"><label>విభాగం</label>
+        <h3 data-t="sellHeading">📢 Sell / Rent Your Property</h3>
+        <p data-t="sellSub">మీ ప్రాపర్టీని Ai Raj Hub లో నమోదు చేయండి. <b>2% Seller Commission</b> (డీల్ పూర్తయిన తర్వాతే) — అడ్మిన్ పరిశీలన తర్వాత లైవ్ అవుతుంది.</p>
+
+        <div class="form-group"><label>టైటిల్ / Property Title</label><input id="sTitle" placeholder="ఉదా: 200 గజాల ఓపెన్ ప్లాట్ - హనుమకొండ" /></div>
+        <div class="form-group"><label>విభాగం / Category</label>
           <select id="sCat">
             <option value="plots">Open Plot</option><option value="houses">House / Villa</option>
             <option value="flats">Flat / Apartment</option><option value="commercial">Commercial</option><option value="rent">For Rent</option>
           </select>
         </div>
-        <div class="form-group"><label>జిల్లా</label>
+        <div class="form-group"><label>జిల్లా / District</label>
           <select id="sDist"><option value="Warangal">Warangal</option><option value="Hanamkonda">Hanamkonda</option><option value="Hyderabad">Hyderabad</option></select>
         </div>
-        <div class="form-group"><label>ఏరియా / లొకేషన్</label><input id="sLoc" placeholder="శివనగర్, వరంగల్" /></div>
-        <div class="form-group"><label>సైజ్ (Sq.Yds / Sq.Ft)</label><input id="sSize" placeholder="140 Sq.Yds" /></div>
-        <div class="form-group"><label>అమ్మకపు ధర (₹)</label><input id="sPrice" type="number" placeholder="2500000" /></div>
-        <div class="form-group"><label>యజమాని పేరు & ఫోన్</label><input id="sOwner" placeholder="పేరు - 9XXXXXXXXX" /></div>
-        <button class="btn btn-green" onclick="submitSellerProp()">✅ అడ్మిన్ అప్రూవల్ కోసం సబ్మిట్</button>
+        <div class="form-group"><label>ఏరియా / లొకేషన్ & Google Map Link</label><input id="sLoc" placeholder="శివనగర్, వరంగల్" /></div>
+        <div style="display:flex;gap:7px;">
+          <div class="form-group" style="flex:1;"><label>సైజ్ (Sq.Yds)</label><input id="sSize" placeholder="140 Sq.Yds" /></div>
+          <div class="form-group" style="flex:1;"><label>Facing</label><select id="sFacing"><option>East</option><option>North</option><option>West</option><option>South</option><option>North-East</option></select></div>
+        </div>
+        <div class="form-group"><label>అమ్మకపు ధర (₹) / Price</label><input id="sPrice" type="number" placeholder="2500000" /></div>
+        <div class="form-group"><label>యజమాని పేరు / Owner Name</label><input id="sOwnerName" placeholder="మీ పూర్తి పేరు" /></div>
+        <div class="form-group"><label>యజమాని ఫోన్ / Owner Phone</label><input id="sOwnerPhone" placeholder="10 అంకెల నంబర్" /></div>
+
+        <hr style="border:none;border-top:1px dashed var(--border);margin:10px 0;" />
+        <div class="form-group"><label>📸 5 ప్రాపర్టీ ఫోటోలు (Select up to 5 Photos)</label><input type="file" id="sPhotos" accept="image/*" multiple /></div>
+        <div class="form-group"><label>🎥 1 ప్రాపర్టీ వీడియో (Local Video)</label><input type="file" id="sVideo" accept="video/*" /></div>
+        <div class="form-group"><label>📄 5 డాక్యుమెంట్లు (LRS / EC / Title PDF / Images)</label><input type="file" id="sDocs" accept="application/pdf,image/*" multiple /></div>
+        <div class="form-group"><label>▶ YouTube Video / Shorts లింక్ (ఉంటే)</label><input id="sYt" placeholder="https://youtube.com/shorts/..." /></div>
+
+        <div class="note-box">
+          <b>Terms & Conditions (2% Seller Commission):</b> డీల్ పూర్తయిన తర్వాత అమ్మకపు విలువపై <b>2% కమిషన్</b> Ai Raj Hub కు చెల్లించడానికి నేను అంగీకరిస్తున్నాను. కొనుగోలుదారులకు 0% కమిషన్.
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="sAgree" />
+          <span>నేను <b>2% Seller Commission</b> మరియు <b>Ai Raj Hub Terms & Conditions</b> కు అంగీకరిస్తున్నాను.</span>
+        </label>
+
+        <div class="form-group">
+          <label>✍️ E-Signature (ఇక్కడ వేలితో సంతకం చేయండి)</label>
+          <canvas id="sellSigCanvas" class="sig-canvas"></canvas>
+          <button type="button" class="btn btn-gray" style="margin-top:5px;" onclick="clearCanvas('sellSigCanvas')">సంతకం క్లియర్</button>
+        </div>
+
+        <div class="form-group">
+          <label>🚀 డిజిటల్ ప్రమోషన్ కావాలా? (Optional)</label>
+          <select id="sPromo">
+            <option value="0">వద్దు — కేవలం ఫ్రీ లిస్టింగ్ (2% డీల్ తర్వాత)</option>
+            <option value="999">₹999 — 1 Poster + AI Video Reel</option>
+            <option value="1999">₹1,999 — Meta Ads (Poster + Video + Ad Setup)</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-green" onclick="submitSellerProp()">✅ సబ్మిట్ & A4 MoU PDF</button>
+        </div>
       </div>
     </section>
 
@@ -314,14 +373,17 @@
       <div class="card">
         <h3>🤝 Referral Partner Dashboard (10%)</h3>
         <div class="note-box">
-          <b>నియమం:</b> Ai Raj Hub కు వాస్తవంగా అందిన <b>2% Seller Commission లో 10%</b> రెఫరర్‌కు చెల్లిస్తాము. ఒకే కస్టమర్‌ను ఇద్దరు పరిచయం చేస్తే <b>మొదట నమోదు చేసిన తేదీ/సమయం</b> ఆధారంగా పరిగణిస్తాము.
+          <b>నియమం:</b> Ai Raj Hub కు వాస్తవంగా అందిన <b>2% Seller Commission లో 10%</b> రెఫరర్‌కు చెల్లిస్తాము. ఒకే కస్టమర్‌ను ఇద్దరు పరిచయం చేస్తే <b>మొదట నమోదు చేసిన తేదీ/సమయం</b> ఆధారంగా గుర్తిస్తాము.
         </div>
         <div class="kpi-grid">
           <div class="kpi-box"><b id="refTotalLeads">0</b><span>Total Referrals</span></div>
           <div class="kpi-box"><b id="refClosedDeals">0</b><span>Successful Deals</span></div>
+          <div class="kpi-box"><b id="refPendingAmt">₹0</b><span>Pending Commission</span></div>
+          <div class="kpi-box"><b id="refPaidAmt">₹0</b><span>Paid Commission</span></div>
         </div>
+        <div class="form-group"><label>మీ ప్రత్యేక పార్ట్‌నర్ ID (మీ ఫోన్ నంబర్ ఇవ్వండి)</label><input id="partnerIdIn" placeholder="ఉదా: 9700924018" oninput="updateRefLink()" /></div>
         <div class="form-group"><label>మీ ప్రత్యేక రిఫరల్ లింక్</label><input id="myRefLink" readonly /></div>
-        <div class="btn-row" style="margin-bottom:10px;">
+        <div class="btn-row">
           <button class="btn btn-gold" onclick="navigator.clipboard.writeText(document.getElementById('myRefLink').value);alert('రిఫరల్ లింక్ కాపీ అయింది!')">📋 లింక్ కాపీ</button>
           <a id="refShareWa" target="_blank" class="btn btn-green">💬 WhatsApp షేర్</a>
         </div>
@@ -342,7 +404,7 @@
       </div>
     </section>
 
-    <!-- 4. PROMOTE / SERVICES TAB -->
+    <!-- 4. PROMOTE / SERVICES TAB (ONLY ₹999 & ₹1,999) -->
     <section id="tab-services" class="hidden">
       <div id="servicesVideoBox" class="card" style="padding:10px;background:#020b1f;">
         <iframe id="servicesAutoVideo" style="width:100%;aspect-ratio:16/9;border:none;border-radius:10px;" allow="autoplay; encrypted-media" allowfullscreen></iframe>
@@ -351,18 +413,18 @@
       <div id="servicesPackages"></div>
     </section>
 
-    <!-- 5. MoU & SIGNATURE TAB -->
+    <!-- 5. MoU & A4 PDF SIGNATURE TAB -->
     <section id="tab-mou" class="hidden">
       <div class="card">
-        <h3>📝 MoU &amp; డిజిటల్ సిగ్నేచర్</h3>
+        <h3>📝 MoU &amp; E-Signature (A4 PDF)</h3>
         <p><b>Seller Agreement:</b> 2% అమ్మకం కమిషన్ (డీల్ పూర్తయిన తర్వాత).<br><b>Buyer Fee:</b> 0% (ఎలాంటి కమిషన్ లేదు).<br><b>Referral Agreement:</b> Hub పొందిన కమిషన్‌లో 10%.</p>
         <div class="form-group"><label>పేరు</label><input id="mouName" placeholder="మీ పూర్తి పేరు" /></div>
         <div class="form-group"><label>ఫోన్ నంబర్</label><input id="mouPhone" placeholder="10 అంకెల నంబర్" /></div>
-        <div class="form-group"><label>సంతకం (వేలితో సంతకం చేయండి)</label><canvas id="sigCanvas" class="sig-canvas"></canvas></div>
+        <div class="form-group"><label>ప్రాపర్టీ ID (ఉంటే)</label><input id="mouPropId" placeholder="WRG-001" /></div>
+        <div class="form-group"><label>✍️ సంతకం (వేలితో సంతకం చేయండి)</label><canvas id="mouSigCanvas" class="sig-canvas"></canvas></div>
         <div class="btn-row">
-          <button class="btn btn-gray" onclick="clearSig()">క్లియర్</button>
-          <button class="btn btn-gold" onclick="downloadSig()">⬇ సంతకం డౌన్‌లోడ్</button>
-          <button class="btn btn-green" onclick="sendMouWa()">💬 WhatsApp లో పంపండి</button>
+          <button class="btn btn-gray" onclick="clearCanvas('mouSigCanvas')">క్లియర్</button>
+          <button class="btn btn-gold" onclick="generateAndShareMouPDF('mou')">📄 A4 PDF → WhatsApp షేర్</button>
         </div>
       </div>
     </section>
@@ -370,11 +432,11 @@
 
   <!-- Bottom Nav -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="icon">🏡</span><span>Buy</span></button>
-    <button class="nav-item" data-tab="sell" onclick="switchTab('sell')"><span class="icon">📢</span><span>Sell</span></button>
-    <button class="nav-item" data-tab="refer" onclick="switchTab('refer')"><span class="icon">🤝</span><span>Refer</span></button>
-    <button class="nav-item" id="navServices" data-tab="services" onclick="switchTab('services')"><span class="icon">🎬</span><span>Promote</span></button>
-    <button class="nav-item" id="navMou" data-tab="mou" onclick="switchTab('mou')"><span class="icon">📝</span><span>MoU</span></button>
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="icon">🏡</span><span data-t="navBuy">Buy</span></button>
+    <button class="nav-item" data-tab="sell" onclick="switchTab('sell')"><span class="icon">📢</span><span data-t="navSell">Sell</span></button>
+    <button class="nav-item" data-tab="refer" onclick="switchTab('refer')"><span class="icon">🤝</span><span data-t="navRefer">Refer</span></button>
+    <button class="nav-item" id="navServices" data-tab="services" onclick="switchTab('services')"><span class="icon">🎬</span><span data-t="navPromote">Promote</span></button>
+    <button class="nav-item" id="navMou" data-tab="mou" onclick="switchTab('mou')"><span class="icon">📝</span><span data-t="navMou">MoU</span></button>
   </nav>
 
   <!-- Property Detail Modal -->
@@ -382,6 +444,14 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('propModal')">×</button>
       <div id="propModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Package Order / Payment Modal -->
+  <div id="pkgModal" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('pkgModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('pkgModal')">×</button>
+      <div id="pkgModalBody"></div>
     </div>
   </div>
 
@@ -399,13 +469,15 @@
         <div class="admin-tabs">
           <button class="admin-tab active" onclick="showAdminTab('toggles',this)">ON/OFF</button>
           <button class="admin-tab" onclick="showAdminTab('props',this)">ప్రాపర్టీలు</button>
-          <button class="admin-tab" onclick="showAdminTab('deals',this)">2%/10% డీల్స్</button>
+          <button class="admin-tab" onclick="showAdminTab('deals',this)">లీడ్స్ & 2%</button>
+          <button class="admin-tab" onclick="showAdminTab('payments',this)">Payment API</button>
           <button class="admin-tab" onclick="showAdminTab('banners',this)">5 బ్యానర్లు</button>
-          <button class="admin-tab" onclick="showAdminTab('marquee',this)">టెక్స్ట్ & వీడియో</button>
+          <button class="admin-tab" onclick="showAdminTab('marquee',this)">టెక్స్ట్/వీడియో</button>
         </div>
         <div id="adm-toggles"></div>
         <div id="adm-props" class="hidden"></div>
         <div id="adm-deals" class="hidden"></div>
+        <div id="adm-payments" class="hidden"></div>
         <div id="adm-banners" class="hidden"></div>
         <div id="adm-marquee" class="hidden"></div>
       </div>
@@ -419,15 +491,25 @@
     const DEFAULT_TOGGLES = {
       splash: true, marquee: true, banners: true, categories: true, twoCol: true,
       verified: true, nearby: true, vastu: true, emi: true, referral: true,
-      servicesTab: true, servicesAutoVideo: true, mouTab: true, langBtn: true, headerWa: true
+      onlinePay: true, servicesTab: true, servicesAutoVideo: true, mouTab: true, langBtn: true, headerWa: true
     };
-    const TOGGLE_LABELS = {
-      splash: "స్ప్లాష్ స్క్రీన్", marquee: "హెడర్ స్క్రోలింగ్ టెక్స్ట్", banners: "5 హీరో బ్యానర్లు",
-      categories: "కేటగిరీ ఐకాన్లు", twoCol: "2-కాలమ్ గ్రిడ్ వ్యూ", verified: "వెరిఫైడ్ బ్యాడ్జ్",
-      nearby: "చుట్టుపక్కల హైలైట్స్", vastu: "వాస్తు క్యాలిక్యులేటర్", emi: "EMI క్యాలిక్యులేటర్",
-      referral: "పార్ట్‌నర్ రిఫరల్ లింక్", servicesTab: "ప్రమోషన్/సర్వీసెస్ ట్యాబ్",
-      servicesAutoVideo: "సర్వీస్ ఆటో-ప్లే వీడియో", mouTab: "MoU & సిగ్నేచర్ ట్యాబ్",
-      langBtn: "EN/తెలుగు బటన్", headerWa: "హెడర్ WhatsApp ఐకాన్"
+    const TOGGLE_META = {
+      splash: ["Splash Screen", "యాప్ ఓపెన్ అయినప్పుడు గోల్డ్-నేవీ లోగో చూపించు"],
+      marquee: ["Marquee Scrolling Bar", "హెడర్ కింద స్క్రోలింగ్ అప్‌డేట్ మెసేజ్"],
+      banners: ["5 Hero Banners", "హోమ్ పేజీలో 3 సెకన్లకు మారే బ్యానర్లు"],
+      categories: ["Category Icons", "All, Open Plots, Houses, Flats ఫిల్టర్లు"],
+      twoCol: ["2-Column Grid View", "ON: ఎడమ/కుడి 2 కార్డులు • OFF: 1 కార్డు"],
+      verified: ["Verified Badge", "ప్రాపర్టీ కార్డులపై ✓ Verified బ్యాడ్జ్"],
+      nearby: ["Nearby Highlights", "ప్రాపర్టీ చుట్టుపక్కల స్కూల్స్, రోడ్లు, హాస్పిటల్స్"],
+      vastu: ["Vastu Checker", "ప్రాపర్టీ ఫేసింగ్ వాస్తు వివరాలు"],
+      emi: ["EMI Calculator", "నెలవారీ లోన్ EMI క్యాలిక్యులేటర్"],
+      referral: ["Referral Link", "పార్ట్‌నర్ రిఫరల్ లింక్ (?ref=...)"],
+      onlinePay: ["Online Payment Gateway", "ప్రమోషన్ ప్యాకేజీలకు ఆన్‌లైన్ పేమెంట్ బటన్"],
+      servicesTab: ["Promote / Services Tab", "₹999 & ₹1,999 ప్రమోషన్ ప్యాకేజీలు"],
+      servicesAutoVideo: ["Service Auto-Play Video", "సర్వీసుల ట్యాబ్‌లో పైన ఆటో-ప్లే వీడియో"],
+      mouTab: ["MoU & A4 PDF Tab", "E-Signature MoU ట్యాబ్"],
+      langBtn: ["EN / తెలుగు Toggle", "భాష మార్చుకునే బటన్"],
+      headerWa: ["Header WhatsApp Icon", "పైన కుడివైపు WhatsApp ఐకాన్"]
     };
 
     const CATEGORIES = [
@@ -437,11 +519,11 @@
     ];
 
     const DEFAULT_BANNERS = [
-      { img: "./hub-logo.png", title: "WRG-001 ప్రైమ్ ఓపెన్ ప్లాట్", sub: "శివనగర్, వరంగల్ — 0% కొనుగోలుదారు కమిషన్", link: "WRG-001", active: true },
-      { img: "./hub-logo.png", title: "Refer & Earn — 10% Commission", sub: "మా 2% కమిషన్‌లో 10% మీదే!", link: "#refer", active: true },
-      { img: "./hub-logo.png", title: "₹499 Poster | ₹999 Video Reel", sub: "మీ ప్రాపర్టీని వేగంగా ప్రమోట్ చేయండి", link: "#services", active: true },
-      { img: "./hub-logo.png", title: "₹1,999 Meta Ads Setup", sub: "వరంగల్ & తెలంగాణ కస్టమర్లకు", link: "#services", active: true },
-      { img: "./hub-logo.png", title: "Seller 2% Agreement", sub: "డీల్ పూర్తయిన తర్వాతే కమిషన్", link: "#mou", active: true }
+      { img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900", title: "WRG-001 ప్రైమ్ ఓపెన్ ప్లాట్", sub: "శివనగర్, వరంగల్ — 0% కొనుగోలుదారు కమిషన్", link: "WRG-001", active: true },
+      { img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900", title: "HNK-002 ఇండిపెండెంట్ హౌస్", sub: "సుబేదారి, హనుమకొండ — రెడీ టు మూవ్", link: "HNK-002", active: true },
+      { img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900", title: "Refer & Earn — 10% Commission", sub: "మా 2% కమిషన్‌లో 10% మీదే!", link: "#refer", active: true },
+      { img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900", title: "₹999 Poster + AI Video Reel", sub: "మీ ప్రాపర్టీని వేగంగా ప్రమోట్ చేయండి", link: "#services", active: true },
+      { img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900", title: "₹1,999 Meta Ads Setup", sub: "వరంగల్ & తెలంగాణ కస్టమర్లకు", link: "#services", active: true }
     ];
 
     const DEFAULT_PROPS = [
@@ -449,7 +531,7 @@
         id: "WRG-001", cat: "plots", dist: "Warangal", title: "ఓపెన్ ప్లాట్ — శివనగర్", loc: "శివనగర్, వరంగల్",
         size: "140 Sq.Yds", price: 2500000, priceText: "₹25,00,000", facing: "East", road: "40 ft",
         status: "Available", approved: true, verified: true,
-        images: ["./hub-logo.png", "./hub-logo.png"], ytUrl: "",
+        images: ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700"], ytUrl: "",
         nearby: "మెయిన్ రోడ్డు 200మీ, స్కూల్ 500మీ, హాస్పిటల్ 1కి.మీ",
         desc: "క్లియర్ టైటిల్, LRS పూర్తయిన ఓపెన్ ప్లాట్."
       },
@@ -457,37 +539,59 @@
         id: "HNK-002", cat: "houses", dist: "Hanamkonda", title: "ఇండిపెండెంట్ హౌస్ — హనుమకొండ", loc: "సుబేదారి, హనుమకొండ",
         size: "160 Sq.Yds", price: 5000000, priceText: "₹50,00,000", facing: "North", road: "30 ft",
         status: "Available", approved: true, verified: true,
-        images: ["./hub-logo.png", "./hub-logo.png"], ytUrl: "",
+        images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700"], ytUrl: "",
         nearby: "బస్ స్టాండ్ 1కి.మీ, మార్కెట్ 400మీ",
         desc: "రెడీ టు మూవ్ కొత్త ఇల్లు, పార్కింగ్ సౌకర్యం ఉంది."
+      },
+      {
+        id: "WRG-003", cat: "flats", dist: "Warangal", title: "2BHK ఫ్లాట్ — హంటర్ రోడ్", loc: "హంటర్ రోడ్, వరంగల్",
+        size: "1150 Sq.Ft", price: 3800000, priceText: "₹38,00,000", facing: "East", road: "60 ft",
+        status: "Available", approved: true, verified: true,
+        images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700"], ytUrl: "",
+        nearby: "లిఫ్ట్, పార్కింగ్, 24/7 నీరు",
+        desc: "ప్రైమ్ లొకేషన్‌లో కొత్త 2BHK ఫ్లాట్."
+      },
+      {
+        id: "HNK-004", cat: "commercial", dist: "Hanamkonda", title: "కమర్షియల్ షాప్ — నక్కలగుట్ట", loc: "నక్కలగుట్ట, హనుమకొండ",
+        size: "450 Sq.Ft", price: 6500000, priceText: "₹65,00,000", facing: "North-East", road: "80 ft",
+        status: "Available", approved: true, verified: true,
+        images: ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700"], ytUrl: "",
+        nearby: "మెయిన్ రోడ్డు ఫేసింగ్, హై బిజినెస్ జోన్",
+        desc: "షోరూమ్ లేదా ఆఫీస్ కోసం బెస్ట్ కమర్షియల్ స్పేస్."
       }
     ];
 
+    const I18N = {
+      te: { navBuy: "Buy", navSell: "Sell", navRefer: "Refer", navPromote: "Promote", navMou: "MoU", sellHeading: "📢 Sell / Rent Your Property", sellSub: "మీ ప్రాపర్టీని Ai Raj Hub లో నమోదు చేయండి. 2% Seller Commission (డీల్ పూర్తయిన తర్వాతే) — అడ్మిన్ పరిశీలన తర్వాత లైవ్ అవుతుంది." },
+      en: { navBuy: "Buy", navSell: "Sell", navRefer: "Refer", navPromote: "Promote", navMou: "MoU", sellHeading: "📢 Sell / Rent Your Property", sellSub: "List your property on Ai Raj Hub. 2% Seller Commission (only after deal completion) — goes live after Admin approval." }
+    };
+
     let state = {
       lang: "te", cat: "all",
-      toggles: JSON.parse(localStorage.getItem("arh4_toggles") || "null") || { ...DEFAULT_TOGGLES },
-      props: JSON.parse(localStorage.getItem("arh4_props") || "null") || DEFAULT_PROPS,
-      favs: JSON.parse(localStorage.getItem("arh4_favs") || "[]"),
-      leads: JSON.parse(localStorage.getItem("arh4_leads") || "[]"),
-      banners: JSON.parse(localStorage.getItem("arh4_banners") || "null") || DEFAULT_BANNERS,
-      marquee: localStorage.getItem("arh4_marquee") || "✨ Ai Raj Hub — తెలంగాణ రియల్ ఎస్టేట్ ప్లాట్‌ఫామ్ • 0% Buyer Fee • 2% Seller Commission • 10% Referral Reward! ✨",
-      serviceYt: localStorage.getItem("arh4_service_yt") || ""
+      toggles: JSON.parse(localStorage.getItem("arh5_toggles") || "null") || { ...DEFAULT_TOGGLES },
+      props: JSON.parse(localStorage.getItem("arh5_props") || "null") || DEFAULT_PROPS,
+      favs: JSON.parse(localStorage.getItem("arh5_favs") || "[]"),
+      leads: JSON.parse(localStorage.getItem("arh5_leads") || "[]"),
+      banners: JSON.parse(localStorage.getItem("arh5_banners") || "null") || DEFAULT_BANNERS,
+      payApi: JSON.parse(localStorage.getItem("arh5_payapi") || "null") || { gateway: "Easebuzz / Razorpay / UPI", apiKey: "", upiId: "9700924018@ybl" },
+      marquee: localStorage.getItem("arh5_marquee") || "✨ Ai Raj Hub — తెలంగాణ రియల్ ఎస్టేట్ ప్లాట్‌ఫామ్ • 0% Buyer Fee • 2% Seller Commission • 10% Referral Reward! ✨",
+      serviceYt: localStorage.getItem("arh5_service_yt") || ""
     };
 
     function saveState() {
-      localStorage.setItem("arh4_toggles", JSON.stringify(state.toggles));
-      localStorage.setItem("arh4_props", JSON.stringify(state.props));
-      localStorage.setItem("arh4_favs", JSON.stringify(state.favs));
-      localStorage.setItem("arh4_leads", JSON.stringify(state.leads));
-      localStorage.setItem("arh4_banners", JSON.stringify(state.banners));
-      localStorage.setItem("arh4_marquee", state.marquee);
-      localStorage.setItem("arh4_service_yt", state.serviceYt);
+      localStorage.setItem("arh5_toggles", JSON.stringify(state.toggles));
+      localStorage.setItem("arh5_props", JSON.stringify(state.props));
+      localStorage.setItem("arh5_favs", JSON.stringify(state.favs));
+      localStorage.setItem("arh5_leads", JSON.stringify(state.leads));
+      localStorage.setItem("arh5_banners", JSON.stringify(state.banners));
+      localStorage.setItem("arh5_payapi", JSON.stringify(state.payApi));
+      localStorage.setItem("arh5_marquee", state.marquee);
+      localStorage.setItem("arh5_service_yt", state.serviceYt);
     }
 
     function nextPropId(prefix = "WRG") {
       const nums = state.props.map(p => parseInt((p.id.split("-")[1]) || "0", 10)).filter(n => !isNaN(n));
-      const max = nums.length ? Math.max(...nums) : 0;
-      return `${prefix}-${String(max + 1).padStart(3, "0")}`;
+      return `${prefix}-${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0")}`;
     }
 
     // 5 clicks on logo opens Admin
@@ -622,69 +726,157 @@
       document.getElementById("emiOut").textContent = `నెలవారీ EMI: ₹${Math.round(emi).toLocaleString('en-IN')}`;
     }
 
-    // Seller Submission
-    function submitSellerProp() {
+    // Dual Signature Canvases (White Background guaranteed for PDF)
+    const canvases = {};
+    function initCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      c.width = c.offsetWidth || 320;
+      c.height = 135;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      let drawing = false;
+      const pos = e => { const r = c.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      c.addEventListener("pointerdown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      c.addEventListener("pointermove", e => { if (!drawing) return; const p = pos(e); ctx.lineWidth = 2.2; ctx.strokeStyle = "#020b1f"; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      c.addEventListener("pointerup", () => drawing = false);
+      canvases[id] = { c, ctx };
+    }
+    function clearCanvas(id) {
+      const obj = canvases[id];
+      if (!obj) return;
+      obj.ctx.fillStyle = "#ffffff";
+      obj.ctx.fillRect(0, 0, obj.c.width, obj.c.height);
+    }
+
+    // A4 PDF Generator + WhatsApp Share
+    async function generateAndShareMouPDF(source = "mou", extra = {}) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const name = (source === "sell" ? document.getElementById("sOwnerName").value : document.getElementById("mouName").value) || "Client";
+      const phone = (source === "sell" ? document.getElementById("sOwnerPhone").value : document.getElementById("mouPhone").value) || "-";
+      const propId = extra.propId || document.getElementById("mouPropId")?.value || "N/A";
+      const sigId = source === "sell" ? "sellSigCanvas" : "mouSigCanvas";
+      const sigData = document.getElementById(sigId).toDataURL("image/png");
+
+      doc.setFillColor(2, 11, 31);
+      doc.rect(0, 0, 210, 34, "F");
+      doc.setTextColor(253, 230, 138);
+      doc.setFontSize(22);
+      doc.text("Ai Raj Hub", 14, 16);
+      doc.setFontSize(10);
+      doc.setTextColor(255, 255, 255);
+      doc.text("Digital Real Estate Partner — Property to Promotion | Warangal, Telangana", 14, 25);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(15);
+      doc.text("Memorandum of Understanding (MoU) — Commission Agreement", 14, 48);
+      doc.setFontSize(11);
+      doc.text(`Date & Time: ${new Date().toLocaleString("en-IN")}`, 14, 58);
+      doc.text(`Name: ${name}`, 14, 66);
+      doc.text(`Phone: ${phone}`, 14, 74);
+      doc.text(`Property ID: ${propId}`, 14, 82);
+      if (extra.promo && extra.promo !== "0") doc.text(`Digital Promotion Package Selected: Rs. ${extra.promo}`, 14, 90);
+
+      doc.setFontSize(12);
+      doc.text("Agreed Terms & Conditions:", 14, 106);
+      doc.setFontSize(10.5);
+      doc.text("1. Seller Commission: 2% of the final sale value, payable after deal completion.", 14, 116);
+      doc.text("2. Buyer Commission: 0% (No commission charged to buyers).", 14, 124);
+      doc.text("3. Referral Partner Reward: 10% of the actual 2% commission received by Ai Raj Hub.", 14, 132);
+      doc.text("4. Digital Promotion fees (Rs. 999 / Rs. 1,999) are separate from Meta Ad spend.", 14, 140);
+      doc.text("5. First-valid-referral timestamp governs duplicate lead claims.", 14, 148);
+
+      doc.text("Client / Owner Digital Signature:", 14, 175);
+      doc.setDrawColor(2, 11, 31);
+      doc.rect(14, 180, 90, 40);
+      doc.addImage(sigData, "PNG", 16, 182, 86, 36);
+
+      doc.setFontSize(10);
+      doc.text("For Ai Raj Hub — Authorized Contact: +91 9700924018", 14, 240);
+
+      const fileName = `AiRajHub-MoU-${propId}-${Date.now()}.pdf`;
+      const blob = doc.output("blob");
+      const file = new File([blob], fileName, { type: "application/pdf" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "Ai Raj Hub MoU PDF", text: `MoU Agreement — ${name} (${phone})` });
+          return;
+        } catch (e) {}
+      }
+      doc.save(fileName);
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent('MoU A4 PDF డౌన్‌లోడ్ అయింది — దయచేసి ఇక్కడ అటాచ్ చేయండి.\nపేరు: ' + name + '\nఫోన్: ' + phone + '\nID: ' + propId)}`, "_blank");
+    }
+
+    // Seller Submit
+    async function submitSellerProp() {
       const title = document.getElementById("sTitle").value.trim();
       const price = parseFloat(document.getElementById("sPrice").value) || 0;
       if (!title || !price) { alert("టైటిల్ మరియు ధర తప్పనిసరి!"); return; }
+      if (!document.getElementById("sAgree").checked) { alert("దయచేసి 2% Seller Commission నిబంధనలకు అంగీకరించండి!"); return; }
       const dist = document.getElementById("sDist").value;
       const id = nextPropId(dist === "Hanamkonda" ? "HNK" : dist === "Hyderabad" ? "HYD" : "WRG");
+      const promo = document.getElementById("sPromo").value;
       state.props.unshift({
         id, cat: document.getElementById("sCat").value, dist, title,
         loc: document.getElementById("sLoc").value.trim() || dist,
         size: document.getElementById("sSize").value.trim() || "-",
-        price, priceText: "₹" + price.toLocaleString("en-IN"), facing: "East", road: "-",
+        price, priceText: "₹" + price.toLocaleString("en-IN"),
+        facing: document.getElementById("sFacing").value, road: "-",
         status: "Available", approved: false, verified: false, images: ["./hub-logo.png"],
-        desc: "Owner: " + document.getElementById("sOwner").value.trim()
+        ytUrl: document.getElementById("sYt").value.trim(),
+        desc: `Owner: ${document.getElementById("sOwnerName").value} (${document.getElementById("sOwnerPhone").value})`
       });
       saveState();
-      alert(`మీ ప్రాపర్టీ (${id}) నమోదయింది! అడ్మిన్ ఆమోదం తర్వాత లైవ్ అవుతుంది.`);
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent('కొత్త ప్రాపర్టీ సబ్మిట్ చేశాను: ' + id + ' - ' + title)}`, "_blank");
+      await generateAndShareMouPDF("sell", { propId: id, promo });
+      if (promo !== "0") openPkgModal(promo === "999" ? "Poster + AI Video Reel" : "Meta Ads (Poster + Video + Ad Setup)", "₹" + promo);
     }
 
-    // Refer & Earn
-    function renderReferralTab() {
-      const link = `${location.origin}${location.pathname}?ref=ARH-PARTNER`;
+    // Referral Logic (Unique ID + Duplicate Check)
+    function updateRefLink() {
+      const pid = (document.getElementById("partnerIdIn").value || "PARTNER").trim().replace(/\s+/g, "");
+      const link = `${location.origin}${location.pathname}?ref=${pid}`;
       document.getElementById("myRefLink").value = link;
       document.getElementById("refShareWa").href = `https://wa.me/?text=${encodeURIComponent('Ai Raj Hub — వెరిఫైడ్ ప్రాపర్టీలు (0% Buyer Fee): ' + link)}`;
+    }
+    function renderReferralTab() {
+      updateRefLink();
       document.getElementById("refTotalLeads").textContent = state.leads.length;
       document.getElementById("refClosedDeals").textContent = state.leads.filter(l => l.stage === "Closed").length;
+      const pend = state.leads.filter(l => l.stage !== "Closed").reduce((s, l) => s + (l.comm || 0), 0);
+      const paid = state.leads.filter(l => l.paid).reduce((s, l) => s + (l.comm || 0), 0);
+      document.getElementById("refPendingAmt").textContent = "₹" + pend.toLocaleString("en-IN");
+      document.getElementById("refPaidAmt").textContent = "₹" + paid.toLocaleString("en-IN");
       document.getElementById("refList").innerHTML = state.leads.length ? state.leads.map(l => `
-        <div class="toggle-row" style="flex-direction:column;align-items:flex-start;">
+        <div class="config-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
           <b>${l.type}: ${l.name} (${l.phone})</b>
-          <span style="font-size:10.5px;color:var(--muted);">${l.note} • ${l.date}</span>
-          <span style="font-size:10.5px;color:var(--blue);">స్టేటస్: ${l.stage}</span>
+          <span style="font-size:11px;color:var(--muted);">${l.note} • ${l.date}</span>
+          <span style="font-size:11px;font-weight:700;color:var(--blue);">Status: ${l.stage}</span>
         </div>
       `).join("") : `<p style="margin:0;">ఇంకా రిఫరల్స్ ఏవీ లేవు.</p>`;
     }
-
     function submitReferral() {
       const name = document.getElementById("rName").value.trim();
       const phone = document.getElementById("rPhone").value.trim();
       if (!name || !phone) { alert("పేరు మరియు ఫోన్ నంబర్ తప్పనిసరి!"); return; }
-      const entry = {
-        type: document.getElementById("rType").value, name, phone,
-        note: document.getElementById("rNote").value.trim(),
-        stage: "Assigned", date: new Date().toLocaleString("en-IN")
-      };
-      state.leads.unshift(entry); saveState(); renderReferralTab();
+      if (state.leads.some(l => l.phone === phone)) { alert("⚠️ ఈ కస్టమర్ ఫోన్ నంబర్ ఇప్పటికే నమోదైంది (First-Referral Rule)!"); return; }
+      state.leads.unshift({ type: document.getElementById("rType").value, name, phone, note: document.getElementById("rNote").value.trim(), stage: "Assigned", comm: 0, paid: false, date: new Date().toLocaleString("en-IN") });
+      saveState(); renderReferralTab();
       alert("రిఫరల్ నమోదయింది!");
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent('కొత్త రిఫరల్ లీడ్ (' + entry.type + '): ' + name + ' - ' + phone)}`, "_blank");
     }
 
-    // Services
+    // ONLY 2 Promotion Packages (₹999 & ₹1,999)
     function renderServices() {
       const pkgs = [
-        { title: "Starter — 1 Property Poster", price: "₹499", desc: "ఫోటో, ధర, లొకేషన్, Property ID & బ్రాండింగ్‌తో ప్రొఫెషనల్ పోస్టర్." },
-        { title: "Video — 1 Promotional Reel", price: "₹999", desc: "30–60 సెకన్ల రీల్, తెలుగు/ఇంగ్లీష్ వాయిస్ ఓవర్, CTA." },
-        { title: "Combo — Poster + Video", price: "₹1,299", desc: "పోస్టర్ మరియు ప్రమోషనల్ రీల్ రెండూ కలిపి." },
-        { title: "Promotion — Poster + Video + Ad Setup", price: "₹1,999", desc: "Meta Ads సెటప్ & లీడ్ ఫామ్ (యాడ్ బడ్జెట్ వేరు)." },
-        { title: "Monthly Marketing Package", price: "Custom Quote", desc: "బిల్డర్లు & వెంచర్ల కోసం పూర్తి నెలవారీ ప్రచారం." }
+        { title: "Poster + Video Reel", price: "₹999", desc: "ప్రొఫెషనల్ ప్రాపర్టీ పోస్టర్ + 30–60 సెకన్ల AI ప్రమోషనల్ రీల్ (తెలుగు/ఇంగ్లీష్ వాయిస్ ఓవర్)." },
+        { title: "Meta Ads (Poster + Video + Ad Setup)", price: "₹1,999", desc: "పోస్టర్ + వీడియో + Facebook/Instagram లోకల్ యాడ్స్ సెటప్ (Meta యాడ్ బడ్జెట్ వేరు)." }
       ];
       document.getElementById("servicesPackages").innerHTML = pkgs.map(x => `
         <div class="card">
           <h3>${x.title}</h3><p>${x.desc}</p><div class="price-tag">${x.price}</div>
-          <a href="https://wa.me/${WA_PHONE}?text=${encodeURIComponent('నాకు ' + x.title + ' (' + x.price + ') కావాలి')}" target="_blank" class="btn btn-green">💬 ఆర్డర్ చేయండి</a>
+          <button class="btn btn-navy" onclick="openPkgModal('${x.title}','${x.price}')">వివరాలు &amp; పేమెంట్ →</button>
         </div>
       `).join("");
       const box = document.getElementById("servicesVideoBox");
@@ -694,16 +886,33 @@
         box.classList.remove("hidden");
       } else { box.classList.add("hidden"); }
     }
+    function openPkgModal(title, price) {
+      const amt = price.replace(/[^0-9]/g, "");
+      const upiUrl = `upi://pay?pa=${state.payApi.upiId}&pn=Ai%20Raj%20Hub&am=${amt}&cu=INR&tn=${encodeURIComponent(title)}`;
+      document.getElementById("pkgModalBody").innerHTML = `
+        <h3 style="color:var(--navy);margin-bottom:6px;">🚀 ${title}</h3>
+        <div class="price-tag">${price}</div>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">మీరు కింది బటన్ ద్వారా ఆన్‌లైన్‌లో పేమెంట్ చేయవచ్చు లేదా నేరుగా WhatsApp లో ఆర్డర్ కన్ఫర్మ్ చేయవచ్చు.</p>
+        <div class="btn-row">
+          ${state.toggles.onlinePay ? `<a href="${upiUrl}" class="btn btn-blue">💳 Pay Online (${price})</a>` : ""}
+          <a href="https://wa.me/${WA_PHONE}?text=${encodeURIComponent('నాకు ' + title + ' (' + price + ') ఆర్డర్ చేయాలి.')}" target="_blank" class="btn btn-green">💬 Order via WhatsApp</a>
+        </div>
+      `;
+      document.getElementById("pkgModal").classList.remove("hidden");
+    }
 
     function switchTab(tab) {
       ["home", "sell", "refer", "services", "mou"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       if (tab === "services") renderServices();
       if (tab === "refer") renderReferralTab();
+      if (tab === "sell") setTimeout(() => initCanvas("sellSigCanvas"), 100);
+      if (tab === "mou") setTimeout(() => initCanvas("mouSigCanvas"), 100);
     }
     function toggleLanguage() {
       state.lang = state.lang === "te" ? "en" : "te";
       document.getElementById("langToggleBtn").textContent = state.lang === "te" ? "EN" : "తె";
+      document.querySelectorAll("[data-t]").forEach(el => el.textContent = I18N[state.lang][el.dataset.t] || el.textContent);
     }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
@@ -712,52 +921,73 @@
       if (document.getElementById("adminPin").value !== ADMIN_PIN) { alert("తప్పు PIN!"); return; }
       document.getElementById("adminLoginBox").classList.add("hidden");
       document.getElementById("adminPanelBox").classList.remove("hidden");
-      renderAdminToggles(); renderAdminProps(); renderAdminDeals(); renderAdminBanners(); renderAdminMarquee();
+      renderAdminToggles(); renderAdminProps(); renderAdminDeals(); renderAdminPayments(); renderAdminBanners(); renderAdminMarquee();
     }
     function showAdminTab(id, btn) {
-      ["toggles", "props", "deals", "banners", "marquee"].forEach(x => document.getElementById("adm-" + x).classList.toggle("hidden", x !== id));
+      ["toggles", "props", "deals", "payments", "banners", "marquee"].forEach(x => document.getElementById("adm-" + x).classList.toggle("hidden", x !== id));
       document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b === btn));
     }
     function renderAdminToggles() {
       document.getElementById("adm-toggles").innerHTML = Object.keys(DEFAULT_TOGGLES).map(k => `
-        <div class="toggle-row">
-          <span>${TOGGLE_LABELS[k]}</span>
-          <input type="checkbox" ${state.toggles[k] ? 'checked' : ''} onchange="state.toggles['${k}']=this.checked;saveState();applyToggles();renderProperties();renderBanners();renderServices();" />
+        <div class="config-card">
+          <div class="config-info"><h4>${TOGGLE_META[k][0]}</h4><p>${TOGGLE_META[k][1]}</p></div>
+          <button class="switch-pill ${state.toggles[k] ? 'on' : 'off'}" onclick="state.toggles['${k}']=!state.toggles['${k}'];saveState();applyToggles();renderProperties();renderBanners();renderServices();renderAdminToggles();">${state.toggles[k] ? 'ON' : 'OFF'}</button>
         </div>
       `).join("");
     }
     function renderAdminProps() {
       document.getElementById("adm-props").innerHTML = state.props.map((p, i) => `
-        <div class="toggle-row" style="flex-direction:column;align-items:flex-start;">
-          <span>${p.id} - ${p.title} (${p.approved ? 'Live' : 'Pending'} | ${p.status})</span>
+        <div class="config-card" style="flex-direction:column;align-items:flex-start;gap:6px;">
+          <b>${p.id} — ${p.title} (${p.approved ? 'Live' : 'Pending'} | ${p.status})</b>
           <div class="btn-row">
-            <button class="btn btn-green" style="padding:3px 7px;" onclick="state.props[${i}].approved=!state.props[${i}].approved;saveState();renderAdminProps();renderProperties();">${p.approved ? 'Hide' : 'Approve'}</button>
-            <button class="btn btn-gold" style="padding:3px 7px;" onclick="state.props[${i}].status=state.props[${i}].status==='Sold'?'Available':'Sold';saveState();renderAdminProps();renderProperties();">Sold/Avail</button>
-            <button class="btn btn-red" style="padding:3px 7px;" onclick="state.props.splice(${i},1);saveState();renderAdminProps();renderProperties();">Del</button>
+            <button class="btn btn-blue" style="padding:4px 8px;" onclick="editProp(${i})">Edit</button>
+            <button class="btn btn-green" style="padding:4px 8px;" onclick="state.props[${i}].approved=!state.props[${i}].approved;saveState();renderAdminProps();renderProperties();">${p.approved ? 'Hide' : 'Approve'}</button>
+            <button class="btn btn-gold" style="padding:4px 8px;" onclick="state.props[${i}].status=state.props[${i}].status==='Sold'?'Available':'Sold';saveState();renderAdminProps();renderProperties();">Sold/Avail</button>
+            <button class="btn btn-red" style="padding:4px 8px;" onclick="state.props.splice(${i},1);saveState();renderAdminProps();renderProperties();">Del</button>
           </div>
         </div>
       `).join("") + `<button class="btn btn-navy" onclick="const id=nextPropId();state.props.unshift({...DEFAULT_PROPS[0],id,title:'కొత్త ప్రాపర్టీ '+id,approved:true});saveState();renderAdminProps();renderProperties();">+ కొత్త ప్రాపర్టీ</button>`;
+    }
+    function editProp(i) {
+      const p = state.props[i];
+      const nt = prompt("టైటిల్ మార్చండి:", p.title);
+      if (nt !== null) p.title = nt;
+      const np = prompt("ధర (Text) మార్చండి:", p.priceText);
+      if (np !== null) p.priceText = np;
+      saveState(); renderAdminProps(); renderProperties();
     }
     function renderAdminDeals() {
       document.getElementById("adm-deals").innerHTML = `
         <div class="card" style="padding:10px;">
           <h3>💰 2% Seller / 10% Referral Calculator</h3>
-          <div class="form-group"><label>అమ్మకపు విలువ (Sale Value ₹)</label><input id="calcSaleVal" type="number" value="5000000" oninput="updateDealCalc()" /></div>
+          <div class="form-group"><label>అమ్మకపు విలువ (₹)</label><input id="calcSaleVal" type="number" value="5000000" oninput="updateDealCalc()" /></div>
           <div id="dealCalcOut" style="font-size:12.5px;line-height:1.7;"></div>
         </div>
+        <h4 style="margin:8px 0;">📋 రిఫరల్ లీడ్స్ (${state.leads.length})</h4>
+        ${state.leads.map((l, i) => `
+          <div class="config-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+            <b>${l.type}: ${l.name} (${l.phone})</b>
+            <select onchange="state.leads[${i}].stage=this.value;saveState();renderReferralTab();">
+              ${["Assigned","Contacted","Site Visit","Negotiation","Closed"].map(s => `<option ${l.stage===s?'selected':''}>${s}</option>`).join("")}
+            </select>
+          </div>
+        `).join("")}
       `;
       updateDealCalc();
     }
     function updateDealCalc() {
       const val = parseFloat(document.getElementById("calcSaleVal").value) || 0;
-      const comm2 = val * 0.02;
-      const ref10 = comm2 * 0.10;
-      const net = comm2 - ref10;
+      const comm2 = val * 0.02, ref10 = comm2 * 0.10, net = comm2 - ref10;
       document.getElementById("dealCalcOut").innerHTML =
-        `అమ్మకపు ధర: <b>₹${val.toLocaleString('en-IN')}</b><br>` +
-        `Ai Raj Hub కమిషన్ (2%): <b style="color:var(--green);">₹${comm2.toLocaleString('en-IN')}</b><br>` +
-        `Referral Partner (10%): <b style="color:#b45309;">₹${ref10.toLocaleString('en-IN')}</b><br>` +
-        `Hub వద్ద మిగిలేది: <b style="color:var(--navy);">₹${net.toLocaleString('en-IN')}</b>`;
+        `అమ్మకపు ధర: <b>₹${val.toLocaleString('en-IN')}</b><br>2% కమిషన్: <b style="color:var(--green);">₹${comm2.toLocaleString('en-IN')}</b><br>Referral (10%): <b style="color:#b45309;">₹${ref10.toLocaleString('en-IN')}</b><br>Hub వద్ద మిగిలేది: <b>₹${net.toLocaleString('en-IN')}</b>`;
+    }
+    function renderAdminPayments() {
+      document.getElementById("adm-payments").innerHTML = `
+        <div class="form-group"><label>Payment Gateway</label><input id="admPayGw" value="${state.payApi.gateway}" /></div>
+        <div class="form-group"><label>API Key / Merchant Key</label><input id="admPayKey" value="${state.payApi.apiKey}" placeholder="rzp_live_..." /></div>
+        <div class="form-group"><label>UPI ID (Direct Pay కోసం)</label><input id="admPayUpi" value="${state.payApi.upiId}" /></div>
+        <button class="btn btn-gold" onclick="state.payApi={gateway:document.getElementById('admPayGw').value,apiKey:document.getElementById('admPayKey').value,upiId:document.getElementById('admPayUpi').value};saveState();alert('Payment API సేవ్ అయింది!')">సేవ్ చేయండి</button>
+      `;
     }
     function renderAdminBanners() {
       document.getElementById("adm-banners").innerHTML = state.banners.map((b, i) => `
@@ -773,27 +1003,6 @@
         <div class="form-group"><label>సర్వీసెస్ YouTube వీడియో లింక్</label><input id="admServiceYt" value="${state.serviceYt}" placeholder="https://youtube.com/shorts/..." /></div>
         <button class="btn btn-gold" onclick="state.marquee=document.getElementById('admMarqueeIn').value;state.serviceYt=document.getElementById('admServiceYt').value.trim();saveState();applyToggles();renderServices();alert('సేవ్ అయింది!')">సేవ్ చేయండి</button>
       `;
-    }
-
-    // Signature Pad
-    const canvas = document.getElementById("sigCanvas");
-    const ctx = canvas.getContext("2d");
-    let drawing = false;
-    function getPos(e) { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; }
-    canvas.addEventListener("pointerdown", e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener("pointermove", e => { if (!drawing) return; const p = getPos(e); ctx.lineWidth = 2; ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    canvas.addEventListener("pointerup", () => drawing = false);
-    function clearSig() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
-    function downloadSig() {
-      const a = document.createElement("a");
-      a.download = "AiRajHub-MoU-Signature.png";
-      a.href = canvas.toDataURL("image/png");
-      a.click();
-    }
-    function sendMouWa() {
-      const n = document.getElementById("mouName").value || "User";
-      const ph = document.getElementById("mouPhone").value || "";
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent('MoU అగ్రిమెంట్ సంతకం చేశాను.\nపేరు: ' + n + '\nఫోన్: ' + ph)}`, "_blank");
     }
 
     window.addEventListener("load", () => {
